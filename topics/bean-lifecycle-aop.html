@@ -109,7 +109,7 @@ public interface BeanPostProcessor {</p>
 Simple idea
 Suppose Spring creates:
 UserService userService = new UserService();</p>
-<p>The bean goes through BeanPostProcessors:
+<pre>The bean goes through BeanPostProcessors:
 UserService created
        ↓
 Dependency Injection
@@ -122,7 +122,7 @@ afterPropertiesSet()
        ↓
 postProcessAfterInitialization()
        ↓
-Bean ready</p>
+Bean ready</pre>
 <p>A BeanPostProcessor can inspect or modify the bean during this process.
 114. What is BeanPostProcessor used for?
 It is used when Spring needs to perform additional processing on beans automatically.
@@ -155,7 +155,7 @@ public void init() {
 </pre></div>
 </div>
 <p>}</p>
-<p>Conceptually:
+<pre>Conceptually:
 Bean created
      ↓
 Dependency Injection
@@ -166,7 +166,7 @@ postProcessBeforeInitialization()
      ↓
 BeanPostProcessor processing
      ↓
-Bean ready</p>
+Bean ready</pre>
 <p>Example
 You can create your own BeanPostProcessor:
 @Component
@@ -181,7 +181,7 @@ public Object postProcessBeforeInitialization(
 </pre></div>
 </div>
 <p>}</p>
-<p>Spring calls this method for eligible beans before their initialization callbacks.
+<pre>Spring calls this method for eligible beans before their initialization callbacks.
 Why is it useful?
 You can use it to:
 - inspect beans,
@@ -206,7 +206,7 @@ afterPropertiesSet()
        ↓
 postProcessAfterInitialization()
        ↓
-Bean ready</p>
+Bean ready</pre>
 <p>This method is particularly important because a BeanPostProcessor can return a proxy instead of the original bean.
 For example:
 Object postProcessAfterInitialization(
@@ -215,12 +215,12 @@ Object postProcessAfterInitialization(
 </pre></div>
 </div>
 <p>}</p>
-<p>Then the object that the application receives may actually be:
+<pre>Then the object that the application receives may actually be:
 Original Bean
      ↓
 Proxy
      ↓
-Application</p>
+Application</pre>
 <p>This concept is extremely important for understanding Spring AOP.
 117. Where does AOP fit into the Bean Lifecycle?
 This is one of the most important concepts.
@@ -244,7 +244,7 @@ public void log() {
 </pre></div>
 </div>
 <p>}</p>
-<p>We don't manually modify PaymentService.
+<pre>We don't manually modify PaymentService.
 Instead, Spring can create a proxy around the bean.
 Conceptually:
 PaymentService object
@@ -255,19 +255,19 @@ AOP determines advice applies
         ↓
 Proxy created
         ↓
-Proxy returned to application</p>
+Proxy returned to application</pre>
 <p>So instead of the application directly calling:
 PaymentService</p>
-<p>it may call:
+<pre>it may call:
 PaymentService Proxy
        ↓
      Advice
        ↓
-Original PaymentService</p>
+Original PaymentService</pre>
 <p>Example execution
 When you call:
 paymentService.makePayment();</p>
-<p>The actual flow can be:
+<pre>The actual flow can be:
 Application
     ↓
 AOP Proxy
@@ -276,8 +276,8 @@ AOP Proxy
     ↓
 Original PaymentService.makePayment()
     ↓
-@After / @AfterReturning etc.</p>
-<p>This is how Spring AOP can add cross-cutting functionality such as:
+@After / @AfterReturning etc.</pre>
+<pre>This is how Spring AOP can add cross-cutting functionality such as:
 - Logging
 - Transactions
 - Security
@@ -300,13 +300,13 @@ Conceptually:
              ↓                ↓
          Original Bean      Create Proxy
                                ↓
-                          Return Proxy</p>
+                          Return Proxy</pre>
 <p>Therefore, the object eventually obtained from the container may be a proxy rather than the original object.
 This is why Spring AOP works without you explicitly creating proxy objects.
 Very important distinction
 Don't say:
 "postProcessAfterInitialization() always creates a proxy."</p>
-<p>That is incorrect.
+<pre>That is incorrect.
 A BeanPostProcessor can return a proxy, but not every BeanPostProcessor creates a proxy.
 AOP-related post-processing can create proxies when a bean matches an aspect/advice.
 Complete lifecycle with BeanPostProcessor
@@ -345,7 +345,7 @@ For interview purposes, you can remember this more detailed sequence:
           ↓
 17. Custom destroyMethod
           ↓
-18. Bean destroyed</p>
+18. Bean destroyed</pre>
 <p>One nuance: the exact internal ordering can involve multiple BeanPostProcessors and other container callbacks, so treat this as the interview-level lifecycle flow, not as a literal exhaustive implementation sequence.
 BeanPostProcessor vs @PostConstruct
 This is a common interview question.
@@ -382,7 +382,7 @@ BeanDefinition
 Bean instance
       ↓
 BeanPostProcessor</p>
-<p>BeanFactoryPostProcessor
+<pre>BeanFactoryPostProcessor
 Works on BeanDefinitions/metadata before beans are instantiated.
 BeanDefinition
       ↓
@@ -390,7 +390,7 @@ BeanFactoryPostProcessor
       ↓
 Modified BeanDefinition
       ↓
-Bean instance created</p>
+Bean instance created</pre>
 <p>So remember:
 BeanFactoryPostProcessor → works with BeanDefinitions.</p>
 <p>BeanPostProcessor → works with bean instances.</p></article>
