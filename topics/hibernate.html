@@ -139,7 +139,7 @@
 <p>For example, in HQL we write <code>FROM Employee WHERE name = 'John'</code>, where <code>Employee</code> is the Java entity class.</p>
 <p>Hibernate translates the HQL query into SQL and executes it against the database.</p>
 <p>Rest Questions </p>
-<p>Hibernate mapping relationships:
+<p><pre>Hibernate mapping relationships:
 @OneToOne
 @OneToMany
 @ManyToOne
@@ -166,7 +166,7 @@ Hibernate inheritance mapping
 Optimistic vs pessimistic locking
 @Version
 Common Hibernate exceptions
-Hibernate architecture / lifecycle</p>
+Hibernate architecture / lifecycle</pre></p>
 <p>Q.4 Cascade</p>
 <p>Cascade in Hibernate/JPA is used to propagate operations performed on one entity to its related entities.</p>
 <p>For example, if a Customer has multiple Orders and we use <code>CascadeType.REMOVE</code>, removing the Customer can also remove its related Orders.</p>
@@ -175,6 +175,14 @@ Hibernate architecture / lifecycle</p>
 <p><code>mappedBy</code> is used in a bidirectional relationship to specify the field in the other entity that owns the relationship.</p>
 <p>It tells Hibernate that the current side is the inverse side and that the relationship is already mapped by the specified field on the other entity.</p>
 <p>For example, if <code>Department</code> has <code>@OneToMany(mappedBy = "department")</code>, then the <code>department</code> field in the <code>Employee</code> entity owns the relationship.</p>
+<p>Types of Cascade:</p>
+<ul>
+<li><code>CascadeType.PERSIST</code>: Propagates persist operations to related entities.</li>
+<li><code>CascadeType.MERGE</code>: Propagates merge operations to related entities.</li>
+<li><code>CascadeType.REMOVE</code>: Propagates remove operations to related entities.</li>
+<li><code>CascadeType.REFRESH</code>: Propagates refresh operations to related entities.</li>
+<li><code>CascadeType.ALL</code>: Enables all applicable cascade operations.</li>
+</ul>
 <p>Q.5 orphenRemovel vs cascade</p>
 <p>CascadeType.REMOVE:</p>
 <p>Delete the parent → deletion is propagated to the children.</p>

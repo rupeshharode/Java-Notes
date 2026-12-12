@@ -139,9 +139,9 @@ app.version=1.0
 app.timeout=30
 app.max-users=100</p>
 <p>java-&gt;</p>
-<p>@Component
+<div class="codehilite"><pre><code>@Component
 @ConfigurationProperties(prefix = "app")
-public class AppProperties {</p>
+public class AppProperties {</code></pre></div>
 <div class="codehilite"><div class="highlight"><pre><span></span>private String name;
 private String version;
 private int timeout;
@@ -150,7 +150,7 @@ private int maxUsers;
 // getters and setters
 </pre></div>
 </div>
-<p>}</p>
+<div class="codehilite"><pre><code>}</code></pre></div>
 <p>app.name       → name
 app.version    → version
 app.timeout    → timeout
@@ -161,9 +161,9 @@ app.max-users  → maxUsers</p>
 2. ApplicationRunner interface</p>
 <p>Both have abstract method run()</p>
 <p>They let you run custom code immediately after the Spring context is initialized but before the application starts serving requests—commonly used for tasks like seeding data, validating configs, or parsing startup arguments.</p>
-<p>@Component
+<div class="codehilite"><pre><code>@Component
 public class DataSeedRunner implements CommandLineRunner {
-    private final SeedService seedService;</p>
+    private final SeedService seedService;</code></pre></div>
 <div class="codehilite"><div class="highlight"><pre><span></span>public DataSeedRunner(SeedService seedService) {
     this.seedService = seedService;
 }
@@ -174,8 +174,8 @@ public void run(String... args) {
 }
 </pre></div>
 </div>
-<p>}</p>
-<p>@Component
+<div class="codehilite"><pre><code>}</code></pre></div>
+<div class="codehilite"><pre><code>@Component
 public class EnvironmentAwareRunner implements ApplicationRunner {
     @Override
     public void run(ApplicationArguments args) {
@@ -183,7 +183,7 @@ public class EnvironmentAwareRunner implements ApplicationRunner {
             System.out.println("Profile: " + args.getOptionValues("profile"));
         }
     }
-}</p></article>
+}</code></pre></div></article>
   </section>
   <section class="panel" data-panel="examples" role="tabpanel" hidden>
     <article class="prose"><h3>@Autowired by type — and ambiguity</h3>

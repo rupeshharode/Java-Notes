@@ -115,10 +115,10 @@ Represents the result of an asynchronous computation.</p>
 <p>isDone() → check if task is completed.</p>
 <p>cancel() → cancel execution.</p>
 <p>Example :-</p>
-<p>import java.util.concurrent.*;</p>
-<p>public class ThreadPoolDemo {
+<div class="codehilite"><pre><code>import java.util.concurrent.*;</code></pre></div>
+<div class="codehilite"><pre><code>public class ThreadPoolDemo {
     public static void main(String[] args) {
-        ExecutorService pool = Executors.newFixedThreadPool(2);</p>
+        ExecutorService pool = Executors.newFixedThreadPool(2);</code></pre></div>
 <div class="codehilite"><div class="highlight"><pre><span></span>    for (int i = 1; i &lt;= 5; i++) {
         int taskId = i;
         pool.submit(() -&gt; {
@@ -130,7 +130,7 @@ Represents the result of an asynchronous computation.</p>
 }
 </pre></div>
 </div>
-<p>}</p></article>
+<div class="codehilite"><pre><code>}</code></pre></div></article>
   </section>
   <section class="panel" data-panel="examples" role="tabpanel" hidden>
     <article class="prose"><h3>Choosing the right executor</h3>

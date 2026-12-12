@@ -102,14 +102,15 @@
 </ol>
 <p>HttpSession is an interface used to store user-specific data on the server across multiple requests.</p>
 <p>Example
-// Create or retrieve the session
-HttpSession session = request.getSession();</p>
-<p>// Store data
-session.setAttribute("username", "Jack");</p>
-<p>// Retrieve data
-String name = (String) session.getAttribute("username");</p>
-<p>// Remove data
-session.removeAttribute("username");</p>
+</p>
+<div class="codehilite"><pre><code>// Create or retrieve the session
+HttpSession session = request.getSession();</code></pre></div>
+<div class="codehilite"><pre><code>// Store data
+session.setAttribute("username", "Jack");</code></pre></div>
+<div class="codehilite"><pre><code>// Retrieve data
+String name = (String) session.getAttribute("username");</code></pre></div>
+<div class="codehilite"><pre><code>// Remove data
+session.removeAttribute("username");</code></pre></div>
 <p>Important interview point: The session object is available across requests for the same session, but it is not a single shared object for the entire application. Each user/session has its own session.</p>
 <ol start="4">
 <li>Cookies</li>
@@ -117,26 +118,27 @@ session.removeAttribute("username");</p>
 <p>Cookies are small pieces of data stored in the user's browser.</p>
 <p>The server sends a cookie to the browser, and the browser sends it back with subsequent matching requests.</p>
 <p>Example
-// Create a cookie
-Cookie cookie = new Cookie("username", "Jack");</p>
-<p>// Send cookie to browser
-response.addCookie(cookie);</p>
+</p>
+<div class="codehilite"><pre><code>// Create a cookie
+Cookie cookie = new Cookie("username", "Jack");</code></pre></div>
+<div class="codehilite"><pre><code>// Send cookie to browser
+response.addCookie(cookie);</code></pre></div>
 <p>To retrieve cookies:</p>
-<p>Cookie[] cookies = request.getCookies();</p>
-<p>if (cookies != null) {
+<div class="codehilite"><pre><code>Cookie[] cookies = request.getCookies();</code></pre></div>
+<div class="codehilite"><pre><code>if (cookies != null) {
     for (Cookie cookie : cookies) {
         if ("username".equals(cookie.getName())) {
             String name = cookie.getValue();
         }
     }
-}</p>
+}</code></pre></div>
 <p>Important: Cookies are stored on the client side, not in the server's session storage.</p>
 <ol start="5">
 <li>URL rewriting</li>
 </ol>
 <p>In URL rewriting, session-related information is added to the URL.</p>
 <p>Example:</p>
-<p>String url = response.encodeURL("profile.jsp");</p>
+<div class="codehilite"><pre><code>String url = response.encodeURL("profile.jsp");</code></pre></div>
 <p>The server may append a session ID to the URL if necessary, such as:</p>
 <p>profile.jsp;jsessionid=ABC123</p>
 <p>This technique can help maintain a session when cookies are unavailable.</p>

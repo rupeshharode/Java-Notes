@@ -88,11 +88,12 @@
 - Request and response wrapping
 - Measuring request processing time</p>
 <p>Example:
-import jakarta.servlet.*;
+</p>
+<div class="codehilite"><pre><code>import jakarta.servlet.*;
 import jakarta.servlet.annotation.WebFilter;
-import java.io.IOException;</p>
-<p>@WebFilter("/*")
-public class LoggingFilter implements Filter {</p>
+import java.io.IOException;</code></pre></div>
+<div class="codehilite"><pre><code>@WebFilter("/*")
+public class LoggingFilter implements Filter {</code></pre></div>
 <div class="codehilite"><div class="highlight"><pre><span></span>@Override
 public void doFilter(
         ServletRequest request,
@@ -111,7 +112,7 @@ public void doFilter(
 }
 </pre></div>
 </div>
-<p>}</p>
+<div class="codehilite"><pre><code>}</code></pre></div>
 <p>Here, chain.doFilter() passes control to the next Filter or the downstream resource. When downstream processing finishes, execution returns to the Filter, allowing it to measure elapsed time.</p>
 <p>In Spring Boot, you can register a Filter using @Component, @WebFilter with @ServletComponentScan, or a FilterRegistrationBean.</p>
 <ol start="2">
@@ -120,12 +121,12 @@ public void doFilter(
 <p>An Interceptor is a Spring MVC mechanism that intercepts requests around Controller handler execution. It implements the HandlerInterceptor interface.</p>
 <p>It is useful for logging, handler-specific checks, and request-processing logic that depends on Controller information.</p>
 <p>Example:
-import jakarta.servlet.http.*;
+</p>
+<div class="codehilite"><pre><code>import jakarta.servlet.http.*;
 import org.springframework.stereotype.Component;
-import org.springframework.web.servlet.HandlerInterceptor;</p>
-<p>@Component
-public class LoggingInterceptor
-        implements HandlerInterceptor {</p>
+import org.springframework.web.servlet.HandlerInterceptor;</code></pre></div>
+<div class="codehilite"><pre><code>@Component
+public class LoggingInterceptor implements HandlerInterceptor {</code></pre></div>
 <div class="codehilite"><div class="highlight"><pre><span></span>@Override
 public boolean preHandle(
         HttpServletRequest request,
@@ -157,20 +158,22 @@ public void afterCompletion(
 }
 </pre></div>
 </div>
-<p>}</p>
+<div class="codehilite"><pre><code>}</code></pre></div>
 <p>The preHandle() method returns true to continue handler processing or false to stop it.</p>
 <ol start="3">
 <li>What is the difference between Filter and Interceptor?</li>
 </ol>
-<p>Feature Filter  Interceptor
-Provided by Servlet API Spring MVC
-Main interface  jakarta.servlet.Filter  HandlerInterceptor
-Execution point Before and around Servlet processing    Around Controller handler execution
-Main method doFilter()  preHandle()
-Controller information  Not directly provided by the Servlet Filter API Handler information is provided
-Works without Spring MVC    Yes No
-Typical uses    Security filtering, CORS, request wrapping  Logging and handler-specific checks
-Registration    Filter registration, @Component, etc.   WebMvcConfigurer</p>
+<pre>
+<p>Feature                     Filter                                            Interceptor
+Provided by                Servlet API                                          Spring MVC
+Main interface               jakarta.servlet.Filter                            HandlerInterceptor
+Execution point           Before and around Servlet processing                Around Controller handler execution
+Main method                    doFilter()                                      preHandle()
+Controller information   Not directly provided by the Servlet Filter          API Handler information is provided
+Works withoutSpring MVC            Yes                                            No
+Typical uses              Security filtering, CORS, request wrapping       Logging and handler-specific checks
+Registration               Filter registration, @Component, etc.          WebMvcConfigurer</p>
+</pre>
 <p>Interview tip: A Filter runs before the DispatcherServlet processes a request, while an Interceptor runs inside Spring MVC, around handler execution.</p>
 <ol start="4">
 <li>
@@ -209,29 +212,26 @@ Registration    Filter registration, @Component, etc.   WebMvcConfigurer</p>
 Method  Purpose</p>
 <p>init()  Called when the Filter is initialized; used for setup.</p>
 <p>doFilter()  Executes filtering logic for a request.</p>
-<p>destroy()   Called when the Filter is taken out of service; 
-used for cleanup.
-Example:
-@Override
+<p>destroy()   Called when the Filter is taken out of service; used for cleanup.</p>
+<p>Example:</p>
+<div class="codehilite"><pre><code>@Override
 public void init(FilterConfig config) {
     System.out.println("Filter initialized");
-}</p>
-<p>@Override
+}</code></pre></div>
+<div class="codehilite"><pre><code>@Override
 public void doFilter(
         ServletRequest request,
         ServletResponse response,
         FilterChain chain)
-        throws IOException, ServletException {</p>
-<div class="codehilite"><div class="highlight"><pre><span></span>System.out.println("Before request");
-chain.doFilter(request, response);
-System.out.println("After request");
-</pre></div>
-</div>
-<p>}</p>
-<p>@Override
+        throws IOException, ServletException {
+    System.out.println("Before request");
+    chain.doFilter(request, response);
+    System.out.println("After request");
+}</code></pre></div>
+<div class="codehilite"><pre><code>@Override
 public void destroy() {
     System.out.println("Filter destroyed");
-}</p>
+}</code></pre></div>
 <p>The container manages these lifecycle callbacks. They are not necessarily invoked for every HTTP request.</p>
 <ol start="6">
 <li>What are preHandle(), postHandle(), and afterCompletion()?</li>
@@ -249,37 +249,45 @@ public void destroy() {
 </li>
 </ul>
 <p>Example:
-@Override
+</p>
+<div class="codehilite"><pre><code>@Override
 public boolean preHandle(
         HttpServletRequest request,
         HttpServletResponse response,
-        Object handler) {
-    System.out.println("1. Before handler");
+</code></pre></div>
+<p>        Object handler) {
+</p>
+<div class="codehilite"><pre><code>    System.out.println("1. Before handler");
     return true;
-}</p>
-<p>@Override
+}</code></pre></div>
+<div class="codehilite"><pre><code>@Override
 public void postHandle(
         HttpServletRequest request,
         HttpServletResponse response,
         Object handler,
-        ModelAndView modelAndView) {
-    System.out.println("2. After handler");
-}</p>
-<p>@Override
+</code></pre></div>
+<p>        ModelAndView modelAndView) {
+</p>
+<div class="codehilite"><pre><code>    System.out.println("2. After handler");
+}</code></pre></div>
+<div class="codehilite"><pre><code>@Override
 public void afterCompletion(
         HttpServletRequest request,
         HttpServletResponse response,
         Object handler,
-        Exception ex) {
-    System.out.println("3. Processing completed");
-}</p>
+</code></pre></div>
+<p>        Exception ex) {
+</p>
+<div class="codehilite"><pre><code>    System.out.println("3. Processing completed");
+}</code></pre></div>
 <p>For a typical successful synchronous request, the callback order is preHandle() → Controller → postHandle() → afterCompletion().</p>
 <ol start="7">
 <li>How do you register an Interceptor in Spring Boot?</li>
 </ol>
 <p>Create a configuration class implementing WebMvcConfigurer and override addInterceptors().
-@Configuration
-public class WebConfig implements WebMvcConfigurer {</p>
+</p>
+<div class="codehilite"><pre><code>@Configuration
+public class WebConfig implements WebMvcConfigurer {</code></pre></div>
 <div class="codehilite"><div class="highlight"><pre><span></span>private final LoggingInterceptor interceptor;
 
 public WebConfig(LoggingInterceptor interceptor) {
@@ -296,7 +304,7 @@ public void addInterceptors(
 }
 </pre></div>
 </div>
-<p>}</p>
+<div class="codehilite"><pre><code>}</code></pre></div>
 <p>Here:
 - /api/** includes matching API paths.
 - /api/public/** excludes matching public API paths.
@@ -307,10 +315,12 @@ The Interceptor must be a Spring-managed bean, such as one annotated with @Compo
 <p>Yes. An application can have multiple Filters and Interceptors.
 For Filters, use supported ordering mechanisms such as FilterRegistrationBean#setOrder() or @Order where applicable.
 Example:
-@Bean
-public FilterRegistrationBean<LoggingFilter> loggingFilter() {
-    FilterRegistrationBean<LoggingFilter> bean =
-            new FilterRegistrationBean&lt;&gt;();</p>
+</p>
+<div class="codehilite"><pre><code>@Bean
+public FilterRegistrationBean loggingFilter() {
+</code></pre></div>
+<div class="codehilite"><pre><code>    FilterRegistrationBean&lt;LoggingFilter&gt; bean =</code></pre></div>
+<div class="codehilite"><pre><code>            new FilterRegistrationBean&lt;&gt;();</code></pre></div>
 <div class="codehilite"><div class="highlight"><pre><span></span>bean.setFilter(new LoggingFilter());
 bean.addUrlPatterns("/*");
 bean.setOrder(1);
@@ -318,7 +328,7 @@ bean.setOrder(1);
 return bean;
 </pre></div>
 </div>
-<p>}</p>
+<div class="codehilite"><pre><code>}</code></pre></div>
 <p>For Interceptors, register them in the required order in addInterceptors(). They run in registration order during preHandle(); successful callbacks unwind in reverse order.
 Important: Filters and Interceptors are not chained in exactly the same way. Filters use FilterChain, whereas Spring MVC manages the Interceptor chain.</p>
 <ol start="9">
@@ -326,11 +336,13 @@ Important: Filters and Interceptors are not chained in exactly the same way. Fil
 </ol>
 <p>If preHandle() returns false, Spring MVC does not execute the Controller handler, and the remaining Interceptors are not invoked normally.
 Example:
-@Override
+</p>
+<div class="codehilite"><pre><code>@Override
 public boolean preHandle(
         HttpServletRequest request,
         HttpServletResponse response,
-        Object handler) throws IOException {</p>
+</code></pre></div>
+<p>        Object handler) throws IOException {</p>
 <div class="codehilite"><div class="highlight"><pre><span></span>if (!request.isUserInRole("ADMIN")) {
     response.sendError(
             HttpServletResponse.SC_FORBIDDEN);
@@ -340,17 +352,18 @@ public boolean preHandle(
 return true;
 </pre></div>
 </div>
-<p>}</p>
+<div class="codehilite"><pre><code>}</code></pre></div>
 <p>This example blocks requests that do not have the required role. In a real application, use the application's actual authentication and authorization design.
 10. What happens if we do not call chain.doFilter()?
 If a Filter does not call chain.doFilter(), downstream processing does not continue through that chain invocation.
 For example:
-@Override
+</p>
+<div class="codehilite"><pre><code>@Override
 public void doFilter(
         ServletRequest request,
         ServletResponse response,
         FilterChain chain)
-        throws IOException, ServletException {</p>
+        throws IOException, ServletException {</code></pre></div>
 <div class="codehilite"><div class="highlight"><pre><span></span>HttpServletResponse httpResponse =
         (HttpServletResponse) response;
 
@@ -358,14 +371,15 @@ httpResponse.sendError(
         HttpServletResponse.SC_FORBIDDEN);
 </pre></div>
 </div>
-<p>}</p>
+<div class="codehilite"><pre><code>}</code></pre></div>
 <p>The request is rejected before it reaches the downstream resource. Always ensure the response is handled appropriately when intentionally stopping the chain.</p>
 <ol start="11">
 <li>What is GenericFilterBean?</li>
 </ol>
 <p>GenericFilterBean is a Spring-provided abstract base class that adapts the Servlet Filter API to Spring's bean lifecycle and configuration facilities.
 It is useful when you want a Filter that integrates with Spring.
-public class MyGenericFilter extends GenericFilterBean {</p>
+</p>
+<div class="codehilite"><pre><code>public class MyGenericFilter extends GenericFilterBean {</code></pre></div>
 <div class="codehilite"><div class="highlight"><pre><span></span>@Override
 public void doFilter(
         ServletRequest request,
@@ -378,15 +392,16 @@ public void doFilter(
 }
 </pre></div>
 </div>
-<p>}</p>
+<div class="codehilite"><pre><code>}</code></pre></div>
 <p>It does not automatically guarantee that filtering happens only once per request.</p>
 <ol start="12">
 <li>What is OncePerRequestFilter?</li>
 </ol>
 <p>OncePerRequestFilter is an abstract Spring class that extends GenericFilterBean. It is designed to provide once-per-request filtering semantics, with behavior affected by async and error dispatch settings.
 It is commonly used for custom HTTP Filters, such as JWT authentication filters.
-@Component
-public class CustomFilter extends OncePerRequestFilter {</p>
+</p>
+<div class="codehilite"><pre><code>@Component
+public class CustomFilter extends OncePerRequestFilter {</code></pre></div>
 <div class="codehilite"><div class="highlight"><pre><span></span>@Override
 protected void doFilterInternal(
         HttpServletRequest request,
@@ -400,7 +415,7 @@ protected void doFilterInternal(
 }
 </pre></div>
 </div>
-<p>}</p>
+<div class="codehilite"><pre><code>}</code></pre></div>
 <p>It provides HttpServletRequest and HttpServletResponse directly, unlike the generic ServletRequest and ServletResponse parameters of Filter#doFilter().</p>
 <ol start="13">
 <li>Difference between Filter, GenericFilterBean, and OncePerRequestFilter</li>
@@ -414,8 +429,9 @@ Once-per-request semantics  Not guaranteed  Not guaranteed  Designed to provide 
 Typical use General Servlet filtering   Spring-integrated generic filtering Custom HTTP filtering
 14. How do you configure a Filter using @Component?
 In Spring Boot, a Filter declared as a Spring bean can be registered automatically in common configurations.
-@Component
-public class RequestFilter implements Filter {</p>
+</p>
+<div class="codehilite"><pre><code>@Component
+public class RequestFilter implements Filter {</code></pre></div>
 <div class="codehilite"><div class="highlight"><pre><span></span>@Override
 public void doFilter(
         ServletRequest request,
@@ -428,7 +444,7 @@ public void doFilter(
 }
 </pre></div>
 </div>
-<p>}</p>
+<div class="codehilite"><pre><code>}</code></pre></div>
 <p>For explicit control over URL patterns and order, use FilterRegistrationBean.
 Be careful not to register the same Filter twice unintentionally.</p>
 <ol start="15">
@@ -448,12 +464,13 @@ Use FilterRegistrationBean when you need explicit registration settings.</p>
 </ol>
 <p>Yes. A Filter can modify response headers and status codes, wrap requests or responses, and perform other supported operations.
 Example:
-@Override
+</p>
+<div class="codehilite"><pre><code>@Override
 public void doFilter(
         ServletRequest request,
         ServletResponse response,
         FilterChain chain)
-        throws IOException, ServletException {</p>
+        throws IOException, ServletException {</code></pre></div>
 <div class="codehilite"><div class="highlight"><pre><span></span>HttpServletResponse httpResponse =
         (HttpServletResponse) response;
 
@@ -462,7 +479,7 @@ httpResponse.setHeader("X-App", "MyApplication");
 chain.doFilter(request, response);
 </pre></div>
 </div>
-<p>}</p>
+<div class="codehilite"><pre><code>}</code></pre></div>
 <p>Reading or replacing request bodies requires care because the request input stream is normally consumable. Use an appropriate request wrapper if the body must be read and then made available downstream.</p>
 <ol start="17">
 <li>Can an Interceptor modify a request or response?</li>
@@ -484,8 +501,10 @@ Interceptors can still perform additional handler-specific checks, but they shou
 </ol>
 <p>A Servlet Filter is a general Servlet API component. Spring Security uses a chain of security Filters to implement authentication, authorization, and related protections.
 For example, a JWT authentication Filter can validate a token and establish an authenticated security context before authorization checks take place.
-// Conceptual flow
-Request
+</p>
+<div class="codehilite"><pre><code>// Conceptual flow
+</code></pre></div>
+<p>Request
 - Spring Security filter chain
 - Authentication
 - Authorization
@@ -496,21 +515,24 @@ Request
 <li>How do you measure API execution time?</li>
 </ol>
 <p>A Filter can measure the total downstream request-processing time.
-long start = System.nanoTime();</p>
-<p>try {
+</p>
+<div class="codehilite"><pre><code>long start = System.nanoTime();</code></pre></div>
+<div class="codehilite"><pre><code>try {
     chain.doFilter(request, response);
 } finally {
     long duration = System.nanoTime() - start;
     System.out.println("Duration in ns: " + duration);
-}</p>
+}</code></pre></div>
 <p>Using finally ensures the measurement is performed even if downstream processing throws an exception.
 An Interceptor can measure handler execution time using timestamps recorded in preHandle() and calculated in afterCompletion(). This measures a different portion of processing, so choose based on what you want to measure.</p>
 <ol start="21">
 <li>What is the difference between addPathPatterns() and excludePathPatterns()?</li>
 </ol>
 <p>Both methods configure where an Interceptor applies.
-registry.addInterceptor(interceptor)
-        .addPathPatterns("/api/<strong>")
+</p>
+<div class="codehilite"><pre><code>registry.addInterceptor(interceptor)
+</code></pre></div>
+<p>        .addPathPatterns("/api/<strong>")
         .excludePathPatterns("/api/login", "/api/public/</strong>");</p>
 <p>Here, the Interceptor applies to matching /api/** paths except the specified exclusions.</p>
 <ol start="22">
@@ -540,17 +562,18 @@ To support repeated reading, use a suitable HttpServletRequestWrapper that cache
 <ol start="25">
 <li>What are common real-world scenarios for Filters and Interceptors?</li>
 </ol>
-<p>Scenario    Common choice
-JWT authentication  Spring Security Filter chain
-CORS processing Framework configuration or Filter
-Request/response wrapping   Filter
-General request logging Filter or Interceptor
-Controller-specific logging Interceptor
-Measuring total downstream request time Filter
-Measuring handler processing time   Interceptor
-Checking handler annotations    Interceptor
-Rejecting unauthorized requests Usually Spring Security
-Excluding specific Controller URL patterns  Interceptor configuration</p>
+<pre>
+<p>Scenario                                                        Common choice
+JWT authentication                                           Spring Security Filter chain
+CORS processing Framework                                      configuration or Filter
+Request/response wrapping                                             Filter
+General request logging                                         Filter or Interceptor
+Controller-specific logging                                        Interceptor
+Measuring total downstream request time                            Filter
+Measuring handler processing time                                 Interceptor
+Checking handler annotations                                      Interceptor
+Rejecting unauthorized requests Usually                          Spring Security
+Excluding specific Controller URL patterns                    Interceptor configuration</p></pre>
 <p>Final revision: 10 questions to prioritize
 If your placement interview is near, prepare these first:
 1. What is a Filter in Java?

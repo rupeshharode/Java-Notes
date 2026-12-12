@@ -95,12 +95,14 @@
 <p>What is BeanPostProcessor?
 BeanPostProcessor is a Spring interface that allows us to customize or modify Spring beans before and after their initialization.
 It provides two important methods:
-public interface BeanPostProcessor {</p>
+</p>
+<div class="codehilite"><pre><code>public interface BeanPostProcessor {</code></pre></div>
 <p>Object postProcessBeforeInitialization(
     Object bean, String beanName);</p>
 <p>Object postProcessAfterInitialization(
     Object bean, String beanName);
-}</p>
+</p>
+<div class="codehilite"><pre><code>}</code></pre></div>
 </li>
 </ol>
 <p>The methods can return:
@@ -108,7 +110,8 @@ public interface BeanPostProcessor {</p>
 - a modified/wrapped bean, such as a proxy.
 Simple idea
 Suppose Spring creates:
-UserService userService = new UserService();</p>
+</p>
+<div class="codehilite"><pre><code>UserService userService = new UserService();</code></pre></div>
 <pre>The bean goes through BeanPostProcessors:
 UserService created
        ↓
@@ -135,26 +138,29 @@ Common purposes include:
 - Supporting security-related proxies
 - Custom bean processing
 For example, Spring has internal post-processors that process annotations such as:
-@Autowired
-@PostConstruct</p>
+</p>
+<div class="codehilite"><pre><code>@Autowired
+@PostConstruct</code></pre></div>
 <p>And Spring AOP can use post-processing to create a proxy around a bean.
 Important interview point
 A BeanPostProcessor works on Spring-managed beans.
 If you create an object manually:
-UserService service = new UserService();</p>
+</p>
+<div class="codehilite"><pre><code>UserService service = new UserService();</code></pre></div>
 <p>Spring's BeanPostProcessors do not automatically process that object.
 115. postProcessBeforeInitialization()
 This method is called before the bean's initialization callbacks.
 For example:
-@Component
-public class UserService {</p>
+</p>
+<div class="codehilite"><pre><code>@Component
+public class UserService {</code></pre></div>
 <div class="codehilite"><div class="highlight"><pre><span></span>@PostConstruct
 public void init() {
     System.out.println("Initialization");
 }
 </pre></div>
 </div>
-<p>}</p>
+<div class="codehilite"><pre><code>}</code></pre></div>
 <pre>Conceptually:
 Bean created
      ↓
@@ -169,8 +175,9 @@ BeanPostProcessor processing
 Bean ready</pre>
 <p>Example
 You can create your own BeanPostProcessor:
-@Component
-public class MyBeanProcessor implements BeanPostProcessor {</p>
+</p>
+<div class="codehilite"><pre><code>@Component
+public class MyBeanProcessor implements BeanPostProcessor {</code></pre></div>
 <div class="codehilite"><div class="highlight"><pre><span></span>@Override
 public Object postProcessBeforeInitialization(
         Object bean, String beanName) {
@@ -180,7 +187,7 @@ public Object postProcessBeforeInitialization(
 }
 </pre></div>
 </div>
-<p>}</p>
+<div class="codehilite"><pre><code>}</code></pre></div>
 <pre>Spring calls this method for eligible beans before their initialization callbacks.
 Why is it useful?
 You can use it to:
@@ -214,7 +221,7 @@ Object postProcessAfterInitialization(
 <div class="codehilite"><div class="highlight"><pre><span></span>return new Proxy(bean);
 </pre></div>
 </div>
-<p>}</p>
+<div class="codehilite"><pre><code>}</code></pre></div>
 <pre>Then the object that the application receives may actually be:
 Original Bean
      ↓
@@ -225,25 +232,27 @@ Application</pre>
 117. Where does AOP fit into the Bean Lifecycle?
 This is one of the most important concepts.
 Suppose we have:
-@Service
-public class PaymentService {</p>
+</p>
+<div class="codehilite"><pre><code>@Service
+public class PaymentService {</code></pre></div>
 <div class="codehilite"><div class="highlight"><pre><span></span>public void makePayment() {
     System.out.println("Payment");
 }
 </pre></div>
 </div>
-<p>}</p>
+<div class="codehilite"><pre><code>}</code></pre></div>
 <p>And we want to add logging:
-@Aspect
+</p>
+<div class="codehilite"><pre><code>@Aspect
 @Component
-public class LoggingAspect {</p>
+public class LoggingAspect {</code></pre></div>
 <div class="codehilite"><div class="highlight"><pre><span></span>@Before("execution(* com.example.service.*.*(..))")
 public void log() {
     System.out.println("Method called");
 }
 </pre></div>
 </div>
-<p>}</p>
+<div class="codehilite"><pre><code>}</code></pre></div>
 <pre>We don't manually modify PaymentService.
 Instead, Spring can create a proxy around the bean.
 Conceptually:
@@ -266,7 +275,8 @@ PaymentService Proxy
 Original PaymentService</pre>
 <p>Example execution
 When you call:
-paymentService.makePayment();</p>
+</p>
+<div class="codehilite"><pre><code>paymentService.makePayment();</code></pre></div>
 <pre>The actual flow can be:
 Application
     ↓
@@ -356,13 +366,15 @@ Has before/after initialization hooks   Initialization callback
 Can modify/wrap/replace a bean  Usually performs initialization logic
 Can participate in proxy creation   Does not itself create AOP proxies</p>
 <p>For example:
-@PostConstruct
+</p>
+<div class="codehilite"><pre><code>@PostConstruct
 public void init() {
     // initialization logic
-}</p>
+}</code></pre></div>
 <p>versus:
-@Component
-public class MyProcessor implements BeanPostProcessor {</p>
+</p>
+<div class="codehilite"><pre><code>@Component
+public class MyProcessor implements BeanPostProcessor {</code></pre></div>
 <div class="codehilite"><div class="highlight"><pre><span></span>@Override
 public Object postProcessAfterInitialization(
         Object bean, String beanName) {
@@ -372,7 +384,7 @@ public Object postProcessAfterInitialization(
 }
 </pre></div>
 </div>
-<p>}</p>
+<div class="codehilite"><pre><code>}</code></pre></div>
 <p>BeanPostProcessor vs BeanFactoryPostProcessor
 This is another very important interview distinction.
 BeanPostProcessor

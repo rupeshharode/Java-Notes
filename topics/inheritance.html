@@ -90,22 +90,22 @@
 <p>Hybrid Inheritance – A combination of two or more types of inheritance.</p>
 <p>In Java, multiple inheritance is not supported with classes, but similar behavior can be achieved using interfaces. A class can implement multiple interfaces.</p>
 <p>For example:</p>
-<p>interface A {
+<div class="codehilite"><pre><code>interface A {
     void methodA();
-}</p>
-<p>interface B {
+}</code></pre></div>
+<div class="codehilite"><pre><code>interface B {
     void methodB();
-}</p>
-<p>class C implements A, B {
+}</code></pre></div>
+<div class="codehilite"><pre><code>class C implements A, B {
     public void methodA() {
         System.out.println("Method A");
-    }</p>
+    }</code></pre></div>
 <div class="codehilite"><div class="highlight"><pre><span></span>public void methodB() {
     System.out.println("Method B");
 }
 </pre></div>
 </div>
-<p>}</p>
+<div class="codehilite"><pre><code>}</code></pre></div>
 <p>Here, class C implements both A and B, so it can provide implementations for methods from both interfaces.</p>
 <h2>MultiLevel</h2>
 <p>Animal
@@ -113,21 +113,21 @@
   Dog
    ↓
  Puppy</p>
-<p>class Animal {
+<div class="codehilite"><pre><code>class Animal {
     void eat() {
         System.out.println("Animal eats");
     }
-}</p>
-<p>class Dog extends Animal {
+}</code></pre></div>
+<div class="codehilite"><pre><code>class Dog extends Animal {
     void bark() {
         System.out.println("Dog barks");
     }
-}</p>
-<p>class Puppy extends Dog {
+}</code></pre></div>
+<div class="codehilite"><pre><code>class Puppy extends Dog {
     void play() {
         System.out.println("Puppy plays");
     }
-}</p>
+}</code></pre></div>
 <h2>heirarchical</h2>
 <div class="codehilite"><div class="highlight"><pre><span></span>   Animal
    /    \

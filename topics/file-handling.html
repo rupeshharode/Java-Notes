@@ -93,12 +93,13 @@
 <p>Update student information.</p>
 <p>Delete student records.</p>
 <p>Simple Java Example
-import java.io.FileWriter;
-import java.io.IOException;</p>
-<p>public class Main {
+</p>
+<div class="codehilite"><pre><code>import java.io.FileWriter;
+import java.io.IOException;</code></pre></div>
+<div class="codehilite"><pre><code>public class Main {
     public static void main(String[] args) {
         try {
-            FileWriter writer = new FileWriter("student.txt"); // for avoid overeriting we need to pass true </p>
+            FileWriter writer = new FileWriter("student.txt"); // for avoid overeriting we need to pass true </code></pre></div>
 <div class="codehilite"><div class="highlight"><pre><span></span>        writer.write("101, Jack, Java");
 
         writer.close();
@@ -110,7 +111,7 @@ import java.io.IOException;</p>
 }
 </pre></div>
 </div>
-<p>}</p>
+<div class="codehilite"><pre><code>}</code></pre></div>
 <p>Output:</p>
 <p>Data written successfully</p>
 <p>This program writes student information to a file named student.txt, allowing the data to remain available after the program terminates.</p>
@@ -119,9 +120,9 @@ import java.io.IOException;</p>
 <p>A database is generally preferred for applications that require structured data management, complex queries, and concurrent access.</p>
 <p>||---------------------------||</p>
 <p>"In Java, we use FileReader to read character-based data and FileWriter to write character-based data. The read() method of FileReader reads one character at a time, while the write() method of FileWriter writes data to a file. If we want to read data line by line, we use BufferedReader, which provides the readLine() method. Similarly, BufferedWriter helps us write data efficiently using buffering."</p>
-<p>import java.io.*;</p>
-<p>public class Main {
-    public static void main(String[] args) throws IOException {</p>
+<div class="codehilite"><pre><code>import java.io.*;</code></pre></div>
+<div class="codehilite"><pre><code>public class Main {
+    public static void main(String[] args) throws IOException {</code></pre></div>
 <div class="codehilite"><div class="highlight"><pre><span></span>    BufferedReader br = new BufferedReader(
             new FileReader("student.txt"));
 
@@ -135,7 +136,7 @@ import java.io.IOException;</p>
 }
 </pre></div>
 </div>
-<p>}</p>
+<div class="codehilite"><pre><code>}</code></pre></div>
 <p>||++++++++++++++++++++++++++++++++++++++++++++++++++++++++++||</p></article>
   </section>
   <section class="panel" data-panel="examples" role="tabpanel" hidden>

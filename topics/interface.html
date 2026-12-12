@@ -91,8 +91,8 @@
 <p>Modern Java also allows private methods inside interfaces, mainly to share implementation between interface methods.</p>
 <p>A class can implement multiple interfaces.</p>
 <p>Example:</p>
-<p>interface Animal {
-    int LEGS = 4;  // public static final</p>
+<div class="codehilite"><pre><code>interface Animal {
+    int LEGS = 4;  // public static final</code></pre></div>
 <div class="codehilite"><div class="highlight"><pre><span></span>void sound();  // public abstract
 
 default void eat() {
@@ -104,25 +104,25 @@ static void info() {
 }
 </pre></div>
 </div>
-<p>}</p>
-<p>class Dog implements Animal {</p>
+<div class="codehilite"><pre><code>}</code></pre></div>
+<div class="codehilite"><pre><code>class Dog implements Animal {</code></pre></div>
 <div class="codehilite"><div class="highlight"><pre><span></span>@Override
 public void sound() {
     System.out.println("Dog barks");
 }
 </pre></div>
 </div>
-<p>}</p>
+<div class="codehilite"><pre><code>}</code></pre></div>
 <p>Here, Dog implements the Animal interface and must provide an implementation for the abstract sound() method.</p>
 <p>Multiple interfaces</p>
 <p>Java allows a class to implement multiple interfaces:</p>
-<p>interface A {
+<div class="codehilite"><pre><code>interface A {
     void methodA();
-}</p>
-<p>interface B {
+}</code></pre></div>
+<div class="codehilite"><pre><code>interface B {
     void methodB();
-}</p>
-<p>class C implements A, B {</p>
+}</code></pre></div>
+<div class="codehilite"><pre><code>class C implements A, B {</code></pre></div>
 <div class="codehilite"><div class="highlight"><pre><span></span>public void methodA() {
     System.out.println("A");
 }
@@ -132,12 +132,12 @@ public void methodB() {
 }
 </pre></div>
 </div>
-<p>}</p>
+<div class="codehilite"><pre><code>}</code></pre></div>
 <p>So the key difference is:</p>
 <p>Class inheritance:</p>
-<p>class Dog extends Animal</p>
+<div class="codehilite"><pre><code>class Dog extends Animal</code></pre></div>
 <p>Multiple interface implementation:</p>
-<p>class Dog implements Animal, Runnable</p>
+<div class="codehilite"><pre><code>class Dog implements Animal, Runnable</code></pre></div>
 <p>Easy interview definition</p>
 <p>An interface is a contract that defines a set of behaviors that implementing classes must provide. It supports abstraction and allows a class to implement multiple interfaces.</p></article>
   </section>

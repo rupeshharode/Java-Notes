@@ -116,42 +116,56 @@ Proxy           The object through which intercepted calls are handled
 Weaving         The process of connecting aspects with the target program; Spring AOP generally does this through proxies at runtime
 Cross-cutting concern   Functionality used across multiple parts of an application, such as logging or transactions</p>
 <hr>
-<p>@Before
-Runs before the target method executes.
+<div class="codehilite"><pre><code>@Before
+</code></pre></div>
+<p>Runs before the target method executes.
 @Before("serviceMethods()")
-public void logBefore() {
+</p>
+<div class="codehilite"><pre><code>public void logBefore() {
     System.out.println("Before method");
-}</p>
-<p>@AfterReturning
-Runs after the target method returns successfully. It can access the returned value.
+}</code></pre></div>
+<div class="codehilite"><pre><code>@AfterReturning
+</code></pre></div>
+<p>Runs after the target method returns successfully. It can access the returned value.
 @AfterReturning(
-    pointcut = "serviceMethods()",
-    returning = "result"
+</p>
+<div class="codehilite"><pre><code>    pointcut = "serviceMethods()",
+</code></pre></div>
+<p>    returning = "result"
 )
-public void logResult(Object result) {
+</p>
+<div class="codehilite"><pre><code>public void logResult(Object result) {
     System.out.println(result);
-}</p>
-<p>@AfterThrowing
-Runs when the target method exits by throwing an exception.
+}</code></pre></div>
+<div class="codehilite"><pre><code>@AfterThrowing
+</code></pre></div>
+<p>Runs when the target method exits by throwing an exception.
 @AfterThrowing(
-    pointcut = "serviceMethods()",
-    throwing = "ex"
+</p>
+<div class="codehilite"><pre><code>    pointcut = "serviceMethods()",
+</code></pre></div>
+<p>    throwing = "ex"
 )
-public void logError(Exception ex) {
+</p>
+<div class="codehilite"><pre><code>public void logError(Exception ex) {
     System.out.println(ex.getMessage());
-}</p>
-<p>@After
-Runs after the target method completes, whether it returns normally or throws an exception. It is similar to a finally block.
+}</code></pre></div>
+<div class="codehilite"><pre><code>@After
+</code></pre></div>
+<p>Runs after the target method completes, whether it returns normally or throws an exception. It is similar to a finally block.
 @After("serviceMethods()")
-public void logCompletion() {
+</p>
+<div class="codehilite"><pre><code>public void logCompletion() {
     System.out.println("Method completed");
-}</p>
-<p>@Around
-Provides the greatest control over method execution. It can run logic before and after the target method, decide whether to proceed, and inspect or transform arguments and the returned value.
+}</code></pre></div>
+<div class="codehilite"><pre><code>@Around
+</code></pre></div>
+<p>Provides the greatest control over method execution. It can run logic before and after the target method, decide whether to proceed, and inspect or transform arguments and the returned value.
 @Around("serviceMethods()")
-public Object measureTime(
+</p>
+<div class="codehilite"><pre><code>public Object measureTime(
         ProceedingJoinPoint joinPoint)
-        throws Throwable {</p>
+        throws Throwable {</code></pre></div>
 <div class="codehilite"><div class="highlight"><pre><span></span>long start = System.currentTimeMillis();
 
 try {
@@ -162,7 +176,7 @@ try {
 }
 </pre></div>
 </div>
-<p>}</p>
+<div class="codehilite"><pre><code>}</code></pre></div>
 <p>Important: @Around can modify method arguments using proceed(args) and transform a compatible return value. It doesn't automatically provide arbitrary access to HTTP requests or responses; those require appropriate objects or framework APIs.</p>
 <h3>**</h3>
 <p>Designator              Purpose Example
@@ -177,21 +191,21 @@ target              Matches based on the target object's type   target(com.examp
 @args               Matches based on annotations on runtime argument types  @args(com.example.Validated)</p>
 <h3>*</h3>
 <p>JDK dynamic proxy example</p>
-<p>public interface PaymentService {
+<div class="codehilite"><pre><code>public interface PaymentService {
     void pay();
-}</p>
-<p>@Service
-public class PaymentServiceImpl
-        implements PaymentService {</p>
+}</code></pre></div>
+<div class="codehilite"><pre><code>@Service
+public class PaymentServiceImpl implements PaymentService {</code></pre></div>
 <div class="codehilite"><div class="highlight"><pre><span></span>public void pay() {
     System.out.println("Payment processed");
 }
 </pre></div>
 </div>
-<p>}</p>
+<div class="codehilite"><pre><code>}</code></pre></div>
 <p>when JDK proxying is used, the proxy implements PaymentService. You normally access it through the interface:
-PaymentService service = context.getBean(PaymentService.class);
-service.pay();</p>
+</p>
+<div class="codehilite"><pre><code>PaymentService service = context.getBean(PaymentService.class);
+service.pay();</code></pre></div>
 <p>CGLIB proxy example
 A CGLIB proxy creates a subclass of the target class and overrides eligible methods to add interception behavior.
 One important nuance: Spring Boot commonly defaults to class-based proxies, while Spring Framework proxy selection depends on configuration. JDK proxies can be used when interface-based proxying is selected.</p>
@@ -212,11 +226,12 @@ Self-invocation bypasses proxy-based advice.        Can handle self-invocation w
 </ol>
 <p>Answer: @EnableAspectJAutoProxy enables support for processing @Aspect beans and applying their advice through Spring AOP proxies.
 Example:
-@Configuration
+</p>
+<div class="codehilite"><pre><code>@Configuration
 @EnableAspectJAutoProxy
 @ComponentScan("com.example")
 public class AppConfig {
-}</p>
+}</code></pre></div>
 <p>Here:
 - @Configuration defines a Spring configuration class.
 - @EnableAspectJAutoProxy enables proxy-based AOP.
@@ -227,16 +242,17 @@ In Spring Boot, AOP may be configured automatically when the required dependency
 </ol>
 <p>Answer: We use @Aspect to declare a class as an aspect and @Component to register it as a Spring bean.
 Example:
-@Aspect
+</p>
+<div class="codehilite"><pre><code>@Aspect
 @Component
-public class LoggingAspect {</p>
+public class LoggingAspect {</code></pre></div>
 <div class="codehilite"><div class="highlight"><pre><span></span>@Before("execution(* com.example.service.*.*(..))")
 public void logBefore() {
     System.out.println("Before method execution");
 }
 </pre></div>
 </div>
-<p>}</p>
+<div class="codehilite"><pre><code>}</code></pre></div>
 <p>Here:
 - @Aspect identifies the class as an aspect.
 - @Component registers it as a Spring-managed bean.
@@ -248,12 +264,15 @@ public void logBefore() {
 <p>Answer: The args() pointcut designator matches methods based on their runtime argument types. It can also bind method arguments to parameters in the advice method.
 Example:
 @Before(
-    value = "execution(* com.example.service.<em>.</em>(..)) &amp;&amp; args(name)",
-    argNames = "name"
+</p>
+<div class="codehilite"><pre><code>    value = "execution(* com.example.service..(..)) &amp;&amp; args(name)",
+</code></pre></div>
+<p>    argNames = "name"
 )
-public void logArgument(String name) {
+</p>
+<div class="codehilite"><pre><code>public void logArgument(String name) {
     System.out.println("Argument: " + name);
-}</p>
+}</code></pre></div>
 <p>This advice matches methods in the specified package that have one argument compatible with String and passes that argument to logArgument().
 For example, if a matching method receives "Rupesh", the advice prints:
 Argument: Rupesh</p>
@@ -263,12 +282,15 @@ Argument: Rupesh</p>
 <p>Answer: We use the returning attribute of @AfterReturning to access the value returned by a successfully executed target method.
 Example:
 @AfterReturning(
-    pointcut = "execution(* com.example.service.<em>.</em>(..))",
-    returning = "result"
+</p>
+<div class="codehilite"><pre><code>    pointcut = "execution(* com.example.service..(..))",
+</code></pre></div>
+<p>    returning = "result"
 )
-public void logResult(Object result) {
+</p>
+<div class="codehilite"><pre><code>public void logResult(Object result) {
     System.out.println("Returned value: " + result);
-}</p>
+}</code></pre></div>
 <p>Here, returning = "result" binds the target method's return value to the result parameter.
 This advice executes only when the target method completes successfully.</p>
 <ol start="201">
@@ -291,13 +313,14 @@ This advice is useful for exception logging and monitoring. It does not automati
 Answer: ProceedingJoinPoint is an interface used in @Around advice. It provides information about the intercepted method and allows us to continue its execution using the proceed() method.
 Example:
 @Around("execution(* com.example.service.<em>.</em>(..))")
-public Object logExecution(ProceedingJoinPoint pjp)
-        throws Throwable {</p>
-<p>System.out.println("Before method");</p>
-<p>Object result = pjp.proceed();</p>
-<p>System.out.println("After method");</p>
-<p>return result;
-}</p>
+</p>
+<div class="codehilite"><pre><code>public Object logExecution(ProceedingJoinPoint pjp)
+        throws Throwable {</code></pre></div>
+<div class="codehilite"><pre><code>System.out.println("Before method");</code></pre></div>
+<div class="codehilite"><pre><code>Object result = pjp.proceed();</code></pre></div>
+<div class="codehilite"><pre><code>System.out.println("After method");</code></pre></div>
+<div class="codehilite"><pre><code>return result;
+}</code></pre></div>
 </li>
 </ol>
 <p>Here:
@@ -330,9 +353,10 @@ public void logUserService() {
 <p>This expression matches method executions in UserService.
 Example 2: Target types in a package
 @Before("within(com.example.service.*)")
-public void logServiceMethods() {
+</p>
+<div class="codehilite"><pre><code>public void logServiceMethods() {
     System.out.println("Service method called");
-}</p>
+}</code></pre></div>
 <p>This expression selects methods declared within types directly in com.example.service.</p></article>
   </section>
   <section class="panel" data-panel="examples" role="tabpanel" hidden>

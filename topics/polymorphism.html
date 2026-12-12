@@ -80,7 +80,7 @@
     <button class="tab" role="tab" data-tab="examples" aria-selected="false">Code examples</button>
   </div>
   <section class="panel active" data-panel="notes" role="tabpanel">
-    <article class="prose"><p>**Polymorphism **</p>
+    <article class="prose"><div class="codehilite"><pre><code>**Polymorphism **</code></pre></div>
 <p>Polymorphism means "many forms." In polymorphism, the same method name or interface can behave differently in different situations.</p>
 <p>There are two main types of polymorphism:</p>
 <p>Compile-Time Polymorphism (Method Overloading)</p>
@@ -97,7 +97,7 @@
 <p>Overloading → Same class → Same method name → Different parameters → Compile time</p>
 <p>Overriding → Parent-child relationship → Same method signature → Different implementation → Runtime</p>
 <p>Example Overloading --&gt;</p>
-<p>class Calculator {</p>
+<div class="codehilite"><pre><code>class Calculator {</code></pre></div>
 <div class="codehilite"><div class="highlight"><pre><span></span>int sum(int a, int b) {
     return a + b;
 }
@@ -107,21 +107,21 @@ float sum(float a, float b) {
 }
 </pre></div>
 </div>
-<p>}</p>
+<div class="codehilite"><pre><code>}</code></pre></div>
 <p>Example Overriding --&gt;</p>
-<p>class Animal {
+<div class="codehilite"><pre><code>class Animal {
     void sound() {
         System.out.println("Animal makes a sound");
     }
-}</p>
-<p>class Dog extends Animal {
+}</code></pre></div>
+<div class="codehilite"><pre><code>class Dog extends Animal {
     @Override
     void sound() {
         System.out.println("Dog barks");
     }
-}</p>
-<p>Animal a = new Dog();
-a.sound(); // Dog barks</p></article>
+}</code></pre></div>
+<div class="codehilite"><pre><code>Animal a = new Dog();
+a.sound(); // Dog barks</code></pre></div></article>
   </section>
   <section class="panel" data-panel="examples" role="tabpanel" hidden>
     <article class="prose"><h3>Runtime polymorphism: overriding</h3>

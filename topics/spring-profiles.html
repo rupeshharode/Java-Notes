@@ -94,29 +94,29 @@
 <p>For example, we might use a dummy notification service during development and an actual notification service in production.</p>
 <p>This approach makes configuration management easier and reduces the risk of accidentally using development settings in production.</p>
 <p>Examples-&gt;
-@Service
+</p>
+<div class="codehilite"><pre><code>@Service
 @Profile("dev")
-public class DummyNotificationService
-        implements NotificationService {</p>
+public class DummyNotificationService implements NotificationService {</code></pre></div>
 <div class="codehilite"><div class="highlight"><pre><span></span>public void sendNotification() {
     System.out.println("Dummy notification");
 }
 </pre></div>
 </div>
-<p>}</p>
-<p>@Profile({"dev", "test"})
+<div class="codehilite"><pre><code>}</code></pre></div>
+<div class="codehilite"><pre><code>@Profile({"dev", "test"})
 @Bean
 public NotificationService notificationService() {
     return new DummyNotificationService();
-}</p>
+}</code></pre></div>
 <p>Can a bean belong to multiple profiles?
 Yes. You can specify multiple profiles:</p>
 <p>This bean definition is eligible when either dev or test is active.</p>
-<p>@Profile("default")
+<div class="codehilite"><pre><code>@Profile("default")
 @Bean
 public String defaultConfiguration() {
     return "Default configuration";
-}</p>
+}</code></pre></div>
 <p>Spring Boot uses the default profile when no active profile is specified. However, this does not mean that any arbitrary bean will automatically be selected.</p>
 <ol>
 <li>What is the Environment interface?
@@ -136,10 +136,11 @@ app.version=1.0
 app.timeout=30</li>
 </ol>
 <p>You want to access these values from a Java class.
-import org.springframework.core.env.Environment;
-import org.springframework.stereotype.Component;</p>
-<p>@Component
-public class AppConfig {</p>
+</p>
+<div class="codehilite"><pre><code>import org.springframework.core.env.Environment;
+import org.springframework.stereotype.Component;</code></pre></div>
+<div class="codehilite"><pre><code>@Component
+public class AppConfig {</code></pre></div>
 <div class="codehilite"><div class="highlight"><pre><span></span>private final Environment environment;
 
 public AppConfig(Environment environment) {
@@ -164,7 +165,7 @@ public void displayProperties() {
 }
 </pre></div>
 </div>
-<p>}</p>
+<div class="codehilite"><pre><code>}</code></pre></div>
 <p>Output:
 JavaApplication
 1.0
@@ -199,16 +200,19 @@ src/main/resources/custom.properties
 notification.mode=email
 notification.retry-count=3</p>
 <p>You can register that file like this:
-@Configuration
-@PropertySource("classpath:custom.properties")</p>
+</p>
+<div class="codehilite"><pre><code>@Configuration
+@PropertySource("classpath:custom.properties")</code></pre></div>
 <ol start="5">
 <li>
 <p>How does Spring resolve properties?
 Property resolution is the process of finding the value associated with a property key and supplying it wherever the application requests that value.
-public class NotificationConfig {</p>
-<p>@Bean
+</p>
+<div class="codehilite"><pre><code>public class NotificationConfig {</code></pre></div>
+<div class="codehilite"><pre><code>@Bean
 public NotificationSettings notificationSettings(
-        Environment environment) {</p>
+</code></pre></div>
+<p>        Environment environment) {</p>
 <div class="codehilite"><div class="highlight"><pre><span></span>String mode =
     environment.getProperty("notification.mode");
 
@@ -219,8 +223,8 @@ Integer retryCount =
 return new NotificationSettings(mode, retryCount);
 </pre></div>
 </div>
-<p>}
-}</p>
+<div class="codehilite"><pre><code>}
+}</code></pre></div>
 </li>
 <li>
 <p>Configuration sources

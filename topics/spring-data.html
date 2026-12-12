@@ -88,7 +88,7 @@
 <p>Spring Data provides different repository interfaces, such as <code>CrudRepository</code>, <code>ListCrudRepository</code>, <code>PagingAndSortingRepository</code>, and <code>JpaRepository</code>, depending on the required operations.</p>
 <p>By extending the appropriate repository interface, we can use predefined methods such as <code>save()</code>, <code>findById()</code>, <code>findAll()</code>, and <code>deleteById()</code> without writing their implementations ourselves. Spring Data generates the required repository implementation at runtime.</p>
 <p>Therefore, Spring Data simplifies database access, reduces boilerplate code, and improves developer productivity.</p>
-<p>** why we use repository instead of hibernate implementation entitymanager </p>
+<div class="codehilite"><pre><code>** why we use repository instead of hibernate implementation entitymanager </code></pre></div>
 <p>We use Spring Data JPA repositories because they reduce boilerplate code and simplify database operations.</p>
 <p>For example, suppose we have multiple entities, such as <code>Student</code>, <code>Department</code>, and <code>Employee</code>. If we use <code>EntityManager</code> directly, we may need to write repetitive code for operations such as saving, finding, updating, and deleting entities.</p>
 <p>We also need to understand entity management, persistence contexts, and transaction handling.</p>

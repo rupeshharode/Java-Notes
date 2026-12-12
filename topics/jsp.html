@@ -90,12 +90,12 @@
 </ol>
 <p>Before JSP, developers often used Servlets to generate HTML using PrintWriter. This made the code lengthy and difficult to maintain.</p>
 <p>Servlet example:</p>
-<p>PrintWriter out = response.getWriter();
-out.println("<html>");
-out.println("<body>");
-out.println("<h1>Welcome " + name + "</h1>");
-out.println("</body>");
-out.println("</html>");</p>
+<div class="codehilite"><pre><code>PrintWriter out = response.getWriter();
+out.println("&lt;html&gt;");
+out.println("&lt;body&gt;");
+out.println("&lt;h1&gt;Welcome " + name + "&lt;/h1&gt;");
+out.println("&lt;/body&gt;");
+out.println("&lt;/html&gt;");</code></pre></div>
 <p>JSP example (welcome.jsp):</p>
 <html>
 <body>

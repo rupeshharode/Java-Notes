@@ -197,27 +197,29 @@ Setter injection
 </ol>
 <p>Think about a car.
 Without IoC, the car itself creates its engine:
-class Car {
+</p>
+<div class="codehilite"><pre><code>class Car {
     Engine engine = new Engine();
-}</p>
+}</code></pre></div>
 <p>The Car is responsible for creating the Engine.
 With IoC, the engine is provided from outside:
-class Car {
-    private Engine engine;</p>
+</p>
+<div class="codehilite"><pre><code>class Car {
+    private Engine engine;</code></pre></div>
 <div class="codehilite"><div class="highlight"><pre><span></span>public Car(Engine engine) {
     this.engine = engine;
 }
 </pre></div>
 </div>
-<p>}</p>
+<div class="codehilite"><pre><code>}</code></pre></div>
 <p>The Car doesn't control the creation of its Engine. The responsibility is transferred outside—this demonstrates Inversion of Control.</p>
 <ol start="3">
 <li>Can Spring inject dependencies without annotations?</li>
 </ol>
 <p>Yes.
 For example, with Java configuration:</p>
-<p>@Configuration
-public class AppConfig {</p>
+<div class="codehilite"><pre><code>@Configuration
+public class AppConfig {</code></pre></div>
 <div class="codehilite"><div class="highlight"><pre><span></span>@Bean
 public UserRepository userRepository() {
     return new UserRepository();
@@ -229,7 +231,7 @@ public UserService userService(UserRepository repository) {
 }
 </pre></div>
 </div>
-<p>}</p>
+<div class="codehilite"><pre><code>}</code></pre></div>
 <p>Here, we're using @Bean configuration rather than putting @Autowired on the constructor.
 Also, if a class has only one constructor, Spring can use that constructor automatically without @Autowired.</p>
 <ol start="4">
@@ -237,17 +239,18 @@ Also, if a class has only one constructor, Spring can use that constructor autom
 </ol>
 <p>Dependency Inversion Principle (DIP) says that high-level classes should not directly depend on low-level concrete classes. Both should depend on abstractions.</p>
 <p>For example:
-interface NotificationService {
+</p>
+<div class="codehilite"><pre><code>interface NotificationService {
     void notify();
-}</p>
-<p>class orderService {
-    private final NotificationService noti;</p>
+}</code></pre></div>
+<div class="codehilite"><pre><code>class orderService {
+    private final NotificationService noti;</code></pre></div>
 <div class="codehilite"><div class="highlight"><pre><span></span>public orderService(NotificationService noti) {
     this.noti= noti;
 }
 </pre></div>
 </div>
-<p>}</p>
+<div class="codehilite"><pre><code>}</code></pre></div>
 <p>orderService depends on the NotificationService abstraction, not a specific implementation.
 This is one reason Spring's Dependency Injection helps us achieve loose coupling.</p></article>
   </section>

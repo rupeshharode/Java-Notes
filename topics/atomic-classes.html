@@ -94,9 +94,9 @@ Modern CPUs have special instructions (cmpxchg on x86, in cmp add prefix lock) t
 <p>The controller ensures only one update succeeds per CPU cycle.</p>
 <p>The "winner" core updates the value, while the other core is forced to retry.</p>
 <p>This avoids the overhead of locking and guarantees no deadlocks.</p>
-<p>import java.util.concurrent.atomic.AtomicInteger;</p>
-<p>public class AtomicDemo {
-    private AtomicInteger counter = new AtomicInteger(0);</p>
+<div class="codehilite"><pre><code>import java.util.concurrent.atomic.AtomicInteger;</code></pre></div>
+<div class="codehilite"><pre><code>public class AtomicDemo {
+    private AtomicInteger counter = new AtomicInteger(0);</code></pre></div>
 <div class="codehilite"><div class="highlight"><pre><span></span>public void increment() {
     counter.incrementAndGet(); // atomic increment
 }
@@ -106,7 +106,7 @@ public int getValue() {
 }
 </pre></div>
 </div>
-<p>}</p>
+<div class="codehilite"><pre><code>}</code></pre></div>
 <h2>SeatBooking Problem</h2>
 <p>Scenario
 Thread 1 reads currentSeats = 1.</p>

@@ -103,73 +103,77 @@
 <p>The condition is evaluated before the loop body executes.</p>
 <p>If the condition is false initially, the loop body may not run at all.</p>
 <p>Examples: for loop, while loop.</p>
-<p>int i = 0;
+<div class="codehilite"><pre><code>int i = 0;
 while (i &lt; 5) {
     System.out.println(i);
     i++;
 }
-Exit‑Controlled Loops</p>
+</code></pre></div>
+<p>Exit‑Controlled Loops</p>
 <p>The condition is evaluated after the loop body executes.</p>
 <p>The loop body runs at least once, even if the condition is false.</p>
 <p>Example: do‑while loop.</p>
-<p>int i = 0;
+<div class="codehilite"><pre><code>int i = 0;
 do {
     System.out.println(i);
     i++;
-} while (i &lt; 5);</p>
+} while (i &lt; 5);
+</code></pre></div>
 <h3>operators in Java ?</h3>
 <p>"In Java, operators are special symbols used to perform operations on operands. They are the building blocks of expressions and decision‑making in programs. Conceptually, operators can be grouped into three categories:</p>
 <p>Unary Operators → operate on a single operand.</p>
 <p>Increment/Decrement: ++x, x++, --x, x--</p>
 <p>Logical NOT: ! (reverses boolean value)</p>
 <p>Unary plus/minus: +x, -x</p>
-<p>int a = 5;
+<div class="codehilite"><pre><code>int a = 5;
 System.out.println(++a); // Pre-increment → 6
 System.out.println(a--); // Post-decrement → 6 then 5
-Binary Operators → operate on two operands.</p>
+</code></pre></div>
+<p>Binary Operators → operate on two operands.</p>
 <p>Arithmetic: +, -, *, /, %</p>
 <p>Relational: ==, !=, &lt;, &gt;, &lt;=, &gt;=</p>
 <p>Logical: &amp;&amp;, ||</p>
 <p>Bitwise: &amp;, |, ^, ~, &lt;&lt;, &gt;&gt;, &gt;&gt;&gt;</p>
-<p>int x = 10, y = 20;
+<div class="codehilite"><pre><code>int x = 10, y = 20;
 System.out.println(x + y);       // Arithmetic → 30
 System.out.println(x &lt; y);       // Relational → true
 System.out.println(x &amp; y);       // Bitwise AND
-Ternary Operator → shorthand for if‑else.</p>
-<p>int max = (x &gt; y) ? x : y;
-System.out.println("Max: " + max);</p>
+</code></pre></div>
+<p>Ternary Operator → shorthand for if‑else.</p>
+<div class="codehilite"><pre><code>int max = (x &gt; y) ? x : y;
+System.out.println("Max: " + max);</code></pre></div>
 <h2>explain methods/function?</h2>
 <p>What is a Method in Java?</p>
 <p>In Java, we generally use the term method instead of function because Java organizes executable code inside classes and interfaces.</p>
 <p>A method is a block of code that performs a specific task. Once we define a method, we can call it whenever we need that task instead of writing the same code again and again.</p>
 <p>Therefore, methods provide code reusability, and they also make the program easier to read, maintain, and understand.</p>
 <p>For example:</p>
-<p>class Calculator {</p>
+<div class="codehilite"><pre><code>class Calculator {</code></pre></div>
 <div class="codehilite"><div class="highlight"><pre><span></span>int add(int a, int b) {
     return a + b;
 }
 </pre></div>
 </div>
-<p>}</p>
+<div class="codehilite"><pre><code>}</code></pre></div>
 <p>Here, add() is a method that performs the addition of two numbers.</p>
 <p>Four Types of Methods Based on Parameters and Return Value</p>
 <p>Methods can commonly be classified into four types based on whether they take parameters and whether they return a value:</p>
 <p>No parameter and no return value</p>
-<p>void greet() {
+<div class="codehilite"><pre><code>void greet() {
     System.out.println("Hello");
-}</p>
+}</code></pre></div>
 <p>No parameter but returns a value</p>
-<p>int getNumber() {
+<div class="codehilite"><pre><code>int getNumber() {
     return 10;
-}</p>
+}</code></pre></div>
 <p>Takes parameters but does not return a value</p>
-<p>void printNumber(int n) {
+<div class="codehilite"><pre><code>void printNumber(int n) {
     System.out.println(n);
-}</p>
+}</code></pre></div>
 <p>Takes parameters and returns a value</p>
-<p>int add(int a, int b) {
+<div class="codehilite"><pre><code>int add(int a, int b) {
     return a + b;
-}</p>
+}</code></pre></div>
 <p>In simple words:</p>
 <p>Take nothing means the method does not accept parameters.</p>
 <p>Take something means the method accepts parameters.</p>
@@ -184,15 +188,15 @@ System.out.println("Max: " + max);</p>
 <p>Synchronized method — used for controlling access to a method when multiple threads are involved.</p>
 <p>Native method — implemented using native code outside Java, commonly through JNI.</p>
 <p>For example:</p>
-<p>class Demo {</p>
+<div class="codehilite"><pre><code>class Demo {</code></pre></div>
 <div class="codehilite"><div class="highlight"><pre><span></span>static void show() {
     System.out.println("Hello");
 }
 </pre></div>
 </div>
-<p>}</p>
+<div class="codehilite"><pre><code>}</code></pre></div>
 <p>Here, show() is a static method, so we can call it using:</p>
-<p>Demo.show();</p>
+<div class="codehilite"><pre><code>Demo.show();</code></pre></div>
 <p>Interview Answer in Short</p>
 <p>If the interviewer asks, "What is a method in Java?", I would answer:</p>
 <p>"A method in Java is a block of code that performs a specific task. We define a method once and can call it multiple times whenever required, which provides code reusability and improves maintainability. Methods can be classified based on parameters and return values into four common categories: no parameter and no return value, no parameter with a return value, parameters with no return value, and parameters with a return value. Methods can also have modifiers such as static, final, abstract, synchronized, and native."</p>
@@ -220,27 +224,27 @@ numbers[2] = 30;</p>
 <li>Using String Literal</li>
 </ol>
 <p>We can create a String directly using double quotes:</p>
-<p>String s = "Hello";</p>
+<div class="codehilite"><pre><code>String s = "Hello";</code></pre></div>
 <p>When we create a String using a literal, Java checks the String Constant Pool.</p>
 <p>If a String with the same content already exists in the pool, Java reuses that existing String object instead of creating another pooled object.</p>
 <p>For example:</p>
-<p>String s1 = "Hello";
-String s2 = "Hello";</p>
+<div class="codehilite"><pre><code>String s1 = "Hello";
+String s2 = "Hello";</code></pre></div>
 <p>Here, s1 and s2 refer to the same pooled String object.</p>
-<p>System.out.println(s1 == s2);  // true</p>
+<div class="codehilite"><pre><code>System.out.println(s1 == s2);  // true</code></pre></div>
 <ol start="2">
 <li>Using the new Keyword</li>
 </ol>
 <p>We can also create a String using the new keyword:</p>
-<p>String s = new String("Hello");</p>
+<div class="codehilite"><pre><code>String s = new String("Hello");</code></pre></div>
 <p>In this case, a new String object is explicitly created.</p>
 <p>For example:</p>
-<p>String s1 = new String("Hello");
-String s2 = new String("Hello");</p>
+<div class="codehilite"><pre><code>String s1 = new String("Hello");
+String s2 = new String("Hello");</code></pre></div>
 <p>Here, s1 and s2 refer to different String objects.</p>
-<p>System.out.println(s1 == s2);  // false</p>
+<div class="codehilite"><pre><code>System.out.println(s1 == s2);  // false</code></pre></div>
 <p>However, both objects contain the same text, so:</p>
-<p>System.out.println(s1.equals(s2));  // true</p>
+<div class="codehilite"><pre><code>System.out.println(s1.equals(s2));  // true</code></pre></div>
 <p>This is an important interview point:</p>
 <p>== compares object references.</p>
 <p>equals() compares the content of the Strings.</p>
@@ -249,21 +253,23 @@ String s2 = new String("Hello");</p>
 </ol>
 <p>We can also create a String from a character array:</p>
 <p>char[] arr = {'H', 'e', 'l', 'l', 'o'};
-String s = new String(arr);</p>
+</p>
+<div class="codehilite"><pre><code>String s = new String(arr);</code></pre></div>
 <p>We can also create a String from a byte array:</p>
 <p>byte[] arr = {65, 66, 67};
-String s = new String(arr);</p>
+</p>
+<div class="codehilite"><pre><code>String s = new String(arr);</code></pre></div>
 <p>The result is "ABC" because 65, 66, and 67 represent those characters in the relevant character encoding.</p>
 <p>String is Immutable</p>
 <p>Another very important property of String is that String objects are immutable.</p>
 <p>It means once a String object is created, its content cannot be changed.</p>
 <p>For example:</p>
-<p>String s = "Hello";
-s.concat(" World");</p>
-<p>System.out.println(s);  // Hello</p>
+<div class="codehilite"><pre><code>String s = "Hello";
+s.concat(" World");</code></pre></div>
+<div class="codehilite"><pre><code>System.out.println(s);  // Hello</code></pre></div>
 <p>concat() does not modify the original String. It creates a new String.</p>
 <p>If we write:</p>
-<p>s = s.concat(" World");</p>
+<div class="codehilite"><pre><code>s = s.concat(" World");</code></pre></div>
 <p>then s refers to the newly created String "Hello World".</p>
 <p>Common String Methods</p>
 <p>Java provides many useful methods for working with Strings, such as:</p>
@@ -282,9 +288,9 @@ s.concat(" World");</p>
 <h3>why string is immutable?</h3>
 <p>String is immutable in Java, meaning once a String object is created, its content cannot be changed.</p>
 <p>For example:</p>
-<p>String s = "Hello";
-s.concat(" World");</p>
-<p>System.out.println(s);  // Hello</p>
+<div class="codehilite"><pre><code>String s = "Hello";
+s.concat(" World");</code></pre></div>
+<div class="codehilite"><pre><code>System.out.println(s);  // Hello</code></pre></div>
 <p>concat() doesn't modify "Hello"; it creates a new String.</p>
 <p>Why is String immutable?
 There are several important reasons:</p>
@@ -292,8 +298,8 @@ There are several important reasons:</p>
 <li>String Pool
 Java maintains a String Constant Pool where String literals can be reused.</li>
 </ol>
-<p>String s1 = "Hello";
-String s2 = "Hello";</p>
+<div class="codehilite"><pre><code>String s1 = "Hello";
+String s2 = "Hello";</code></pre></div>
 <p>Both can refer to the same String object.</p>
 <p>If Strings were mutable, changing s1 could unexpectedly change what s2 sees. Immutability makes this sharing safe.</p>
 <ol start="2">
@@ -316,8 +322,8 @@ Because a String cannot be changed after creation, the same String object can sa
 Strings are frequently used as keys in collections such as HashMap.</p>
 </li>
 </ol>
-<p>Map<String, Integer> map = new HashMap&lt;&gt;();
-map.put("Java", 100);</p>
+<div class="codehilite"><pre><code>Map&lt;String, Integer&gt; map = new HashMap&lt;&gt;();
+map.put("Java", 100);</code></pre></div>
 <p>If a String used as a key could change after insertion, its hashCode() could change, making the entry difficult or impossible to find in the expected bucket.</p>
 <p>Immutability prevents this problem.</p>
 <p>Interview Answer
@@ -329,10 +335,10 @@ String immutable → Safe sharing + Security + Thread safety + HashMap reliabili
 <p>In Java, we have several ways to take input and produce output.</p>
 <p>For taking input from the user, one commonly used class is Scanner, which belongs to the java.util package.</p>
 <p>For example:</p>
-<p>import java.util.Scanner;</p>
-<p>Scanner sc = new Scanner(System.in);</p>
-<p>int age = sc.nextInt();
-String name = sc.next();</p>
+<div class="codehilite"><pre><code>import java.util.Scanner;</code></pre></div>
+<div class="codehilite"><pre><code>Scanner sc = new Scanner(System.in);</code></pre></div>
+<div class="codehilite"><pre><code>int age = sc.nextInt();
+String name = sc.next();</code></pre></div>
 <p>However, Scanner is not the only way to take input. Java provides several other mechanisms.</p>
 <p>Common Ways to Take Input</p>
 <p>Scanner</p>
@@ -342,15 +348,16 @@ String name = sc.next();</p>
 <p>Command-Line Arguments</p>
 <p>Input can be passed when starting the Java program.</p>
 <p>It is received through the String[] args parameter of main().</p>
-<p>public static void main(String[] args) {
+<div class="codehilite"><pre><code>public static void main(String[] args) {
     System.out.println(args[0]);
-}</p>
+}</code></pre></div>
 <p>BufferedReader</p>
 <p>Belongs to java.io.</p>
 <p>Commonly used to read text efficiently.</p>
 <p>It reads character data and provides buffering.</p>
 <p>BufferedReader br =
-    new BufferedReader(new InputStreamReader(System.in));</p>
+</p>
+<div class="codehilite"><pre><code>    new BufferedReader(new InputStreamReader(System.in));</code></pre></div>
 <p>InputStream</p>
 <p>Used for reading byte-oriented data.</p>
 <p>System.in is an example of an InputStream.</p>
@@ -377,7 +384,8 @@ String name = sc.next();</p>
 <p>InputStreamReader acts as a bridge between byte streams and character streams.</p>
 <p>For example:</p>
 <p>BufferedReader br =
-    new BufferedReader(new InputStreamReader(System.in));</p>
+</p>
+<div class="codehilite"><pre><code>    new BufferedReader(new InputStreamReader(System.in));</code></pre></div>
 <p>Here:</p>
 <p>System.in
    ↓
@@ -417,8 +425,10 @@ BufferedReader</p>
 Buffer│ H e l l o ... │
       └───────────────┘
              ↓
-       readLine()
-             ↓
+</p>
+<div class="codehilite"><pre><code>       readLine()
+</code></pre></div>
+<p>             ↓
         "Hello World"</p>
 <p>When your program calls readLine() or read(), BufferedReader gets the required characters from its buffer.</p>
 <p>If the buffer doesn't have enough data, it goes back to the underlying Reader, reads another chunk, and fills the buffer again.</p>
@@ -432,17 +442,17 @@ Reading from an input source can be relatively expensive. If we repeatedly acces
 <p>Both == and equals() can be used when comparing objects, but they work differently.</p>
 <p>== Operator</p>
 <p>When we use == with objects, it compares their references, meaning it checks whether both reference variables point to the same object in memory.</p>
-<p>String s1 = new String("Hello");
-String s2 = new String("Hello");</p>
-<p>System.out.println(s1 == s2);  // false</p>
+<div class="codehilite"><pre><code>String s1 = new String("Hello");
+String s2 = new String("Hello");</code></pre></div>
+<div class="codehilite"><pre><code>System.out.println(s1 == s2);  // false</code></pre></div>
 <p>Here, s1 and s2 contain the same text, but they refer to different objects. Therefore, == returns false.</p>
 <p>equals() Method</p>
 <p>equals() is a method defined in the Object class.</p>
 <p>The default implementation provided by Object essentially compares object identity, but classes can override equals() to provide their own definition of logical equality.</p>
 <p>For example, String overrides equals() to compare the content of two strings.</p>
-<p>String s1 = new String("Hello");
-String s2 = new String("Hello");</p>
-<p>System.out.println(s1.equals(s2));  // true</p>
+<div class="codehilite"><pre><code>String s1 = new String("Hello");
+String s2 = new String("Hello");</code></pre></div>
+<div class="codehilite"><pre><code>System.out.println(s1.equals(s2));  // true</code></pre></div>
 <p>Here, both Strings contain the same content, so String's overridden equals() method returns true.</p>
 <p>Wrapper classes such as Integer, Double, and Boolean also override equals() to compare their values.</p>
 <p>Main Difference
@@ -453,25 +463,26 @@ Cannot be overridden    Can be overridden
 Checks whether two references point to the same object  Depends on the class's implementation
 Works with primitives as value comparison   Used with objects
 Important Example
-String s1 = "Hello";
-String s2 = "Hello";</p>
-<p>System.out.println(s1 == s2);       // true
-System.out.println(s1.equals(s2));  // true</p>
+</p>
+<div class="codehilite"><pre><code>String s1 = "Hello";
+String s2 = "Hello";</code></pre></div>
+<div class="codehilite"><pre><code>System.out.println(s1 == s2);       // true
+System.out.println(s1.equals(s2));  // true</code></pre></div>
 <p>== is true here because String literals with the same content can refer to the same object in the String Pool.</p>
 <p>But:</p>
-<p>String s1 = new String("Hello");
-String s2 = new String("Hello");</p>
-<p>System.out.println(s1 == s2);       // false
-System.out.println(s1.equals(s2));  // true</p>
+<div class="codehilite"><pre><code>String s1 = new String("Hello");
+String s2 = new String("Hello");</code></pre></div>
+<div class="codehilite"><pre><code>System.out.println(s1 == s2);       // false
+System.out.println(s1.equals(s2));  // true</code></pre></div>
 <p>Here, new creates separate String objects, so their references are different, while their contents are equal.</p>
 <p>Interview Answer</p>
 <p>"== and equals() are used differently for object comparison. When used with objects, == compares references and checks whether two references point to the same object. equals() is a method defined in the Object class. The default Object implementation compares object identity, but classes such as String and wrapper classes override equals() to compare their logical values or contents. Therefore, for objects, we generally use equals() when we want to compare their logical content."</p>
 <h3>how many modifiers we can use with main method?</h3>
 <p>Modifiers of the main() Method</p>
 <p>In Java, the main() method is commonly written as:</p>
-<p>public static void main(String[] args) {
+<div class="codehilite"><pre><code>public static void main(String[] args) {
     // code
-}</p>
+}</code></pre></div>
 <p>The main() method can be declared with certain modifiers. Commonly discussed modifiers include:</p>
 <p>public</p>
 <p>static</p>
@@ -482,27 +493,27 @@ System.out.println(s1.equals(s2));  // true</p>
 <li>public</li>
 </ol>
 <p>public allows the JVM to access the main() method from outside the class.</p>
-<p>public static void main(String[] args)</p>
+<div class="codehilite"><pre><code>public static void main(String[] args)</code></pre></div>
 <p>Without appropriate accessibility, the JVM cannot use the method as the program's entry point.</p>
 <ol start="2">
 <li>static</li>
 </ol>
 <p>static means the method belongs to the class rather than to an object.</p>
 <p>The JVM can invoke main() without creating an object of the class.</p>
-<p>public static void main(String[] args)</p>
+<div class="codehilite"><pre><code>public static void main(String[] args)</code></pre></div>
 <ol start="3">
 <li>final</li>
 </ol>
 <p>final means the method cannot be overridden by a subclass.</p>
-<p>public static final void main(String[] args) {
-}</p>
+<div class="codehilite"><pre><code>public static final void main(String[] args) {
+}</code></pre></div>
 <p>It is valid to declare main() as final, although it is not normally necessary.</p>
 <ol start="4">
 <li>synchronized</li>
 </ol>
 <p>synchronized can be used to make access to the method synchronized.</p>
-<p>public static synchronized void main(String[] args) {
-}</p>
+<div class="codehilite"><pre><code>public static synchronized void main(String[] args) {
+}</code></pre></div>
 <p>This means that when the method is invoked, the JVM applies Java's synchronization mechanism to the class object's monitor for a static synchronized method.</p>
 <p>It is valid, but normally there is no practical need to make main() synchronized.</p>
 <ol start="5">
@@ -521,7 +532,7 @@ System.out.println(s1.equals(s2));  // true</p>
 <li>To differentiate between instance variables and local variables</li>
 </ol>
 <p>If an instance variable and a local variable or parameter have the same name, we use this to refer to the instance variable.</p>
-<p>class Student {</p>
+<div class="codehilite"><pre><code>class Student {</code></pre></div>
 <div class="codehilite"><div class="highlight"><pre><span></span>int age;
 
 Student(int age) {
@@ -529,19 +540,19 @@ Student(int age) {
 }
 </pre></div>
 </div>
-<p>}</p>
+<div class="codehilite"><pre><code>}</code></pre></div>
 <p>Here, both variables are named age.</p>
 <p>this.age  → instance variable
 age       → constructor parameter</p>
 <p>So:</p>
-<p>this.age = age;</p>
+<div class="codehilite"><pre><code>this.age = age;</code></pre></div>
 <p>means:</p>
 <p>Assign the value of the parameter age to the current object's instance variable age.</p>
 <ol start="2">
 <li>To call the current object's method</li>
 </ol>
 <p>We can use this to call an instance method of the current object.</p>
-<p>class Student {</p>
+<div class="codehilite"><pre><code>class Student {</code></pre></div>
 <div class="codehilite"><div class="highlight"><pre><span></span>void display() {
     System.out.println("Hello");
 }
@@ -551,13 +562,13 @@ void show() {
 }
 </pre></div>
 </div>
-<p>}</p>
+<div class="codehilite"><pre><code>}</code></pre></div>
 <p>Here, this.display() means calling the display() method of the current object.</p>
 <ol start="3">
 <li>To call another constructor of the same class</li>
 </ol>
 <p>this() can be used to call another constructor of the same class.</p>
-<p>class Student {</p>
+<div class="codehilite"><pre><code>class Student {</code></pre></div>
 <div class="codehilite"><div class="highlight"><pre><span></span>Student() {
     this(20);
 }
@@ -567,13 +578,13 @@ Student(int age) {
 }
 </pre></div>
 </div>
-<p>}</p>
+<div class="codehilite"><pre><code>}</code></pre></div>
 <p>Here, this(20) calls the parameterized constructor of the same class.</p>
 <p>Important Difference</p>
 <p>Don't confuse:</p>
 <p>this</p>
 <p>with:</p>
-<p>this()</p>
+<div class="codehilite"><pre><code>this()</code></pre></div>
 <p>this → refers to the current object.</p>
 <p>this() → calls another constructor of the same class.</p>
 <p>Interview Answer</p>
@@ -585,17 +596,17 @@ Student(int age) {
 <li>Access Parent Class Variable</li>
 </ol>
 <p>If the parent and child class have instance variables with the same name, we can use super to access the parent variable.</p>
-<p>class Parent {
+<div class="codehilite"><pre><code>class Parent {
     int x = 10;
-}</p>
-<p>class Child extends Parent {
-    int x = 20;</p>
+}</code></pre></div>
+<div class="codehilite"><pre><code>class Child extends Parent {
+    int x = 20;</code></pre></div>
 <div class="codehilite"><div class="highlight"><pre><span></span>void display() {
     System.out.println(super.x);
 }
 </pre></div>
 </div>
-<p>}</p>
+<div class="codehilite"><pre><code>}</code></pre></div>
 <p>Here:</p>
 <p>x       → Child class variable
 super.x → Parent class variable</p>
@@ -603,12 +614,12 @@ super.x → Parent class variable</p>
 <li>Call Parent Class Method</li>
 </ol>
 <p>If a child class overrides a parent method and we want to call the parent version of that method, we use super.</p>
-<p>class Parent {
+<div class="codehilite"><pre><code>class Parent {
     void display() {
         System.out.println("Parent method");
     }
-}</p>
-<p>class Child extends Parent {</p>
+}</code></pre></div>
+<div class="codehilite"><pre><code>class Child extends Parent {</code></pre></div>
 <div class="codehilite"><div class="highlight"><pre><span></span>@Override
 void display() {
     System.out.println("Child method");
@@ -616,7 +627,7 @@ void display() {
 }
 </pre></div>
 </div>
-<p>}</p>
+<div class="codehilite"><pre><code>}</code></pre></div>
 <p>Output:</p>
 <p>Child method
 Parent method</p>
@@ -625,21 +636,21 @@ Parent method</p>
 <li>Call Parent Class Constructor</li>
 </ol>
 <p>We can use super() to call the constructor of the immediate parent class.</p>
-<p>class Parent {</p>
+<div class="codehilite"><pre><code>class Parent {</code></pre></div>
 <div class="codehilite"><div class="highlight"><pre><span></span>Parent() {
     System.out.println("Parent constructor");
 }
 </pre></div>
 </div>
-<p>}</p>
-<p>class Child extends Parent {</p>
+<div class="codehilite"><pre><code>}</code></pre></div>
+<div class="codehilite"><pre><code>class Child extends Parent {</code></pre></div>
 <div class="codehilite"><div class="highlight"><pre><span></span>Child() {
     super();
     System.out.println("Child constructor");
 }
 </pre></div>
 </div>
-<p>}</p>
+<div class="codehilite"><pre><code>}</code></pre></div>
 <p>When we create a Child object, the parent constructor executes first, followed by the child constructor.</p>
 <p>Parent constructor
 Child constructor</p>
@@ -651,8 +662,8 @@ super  → immediate parent class</p>
 <p>For example:</p>
 <p>this.x       // current class's variable
 super.x      // parent class's variable</p>
-<p>this()       // another constructor of same class
-super()      // constructor of parent class</p>
+<div class="codehilite"><pre><code>this()       // another constructor of same class
+super()      // constructor of parent class</code></pre></div>
 <p>Interview Answer</p>
 <p>"super is a keyword in Java that is used inside a child class to refer to its immediate parent class. We mainly use it to access the parent class's variables, call the parent class's overridden methods, and invoke the parent class's constructor. For example, super.x accesses the parent variable, super.display() calls the parent method, and super() calls the parent constructor."</p>
 <h3>types of variables in java ?</h3>
@@ -666,14 +677,14 @@ super()      // constructor of parent class</p>
 </ol>
 <p>A local variable is declared inside a method, constructor, or block.</p>
 <p>Its scope is limited to that particular method, constructor, or block.</p>
-<p>class Student {</p>
+<div class="codehilite"><pre><code>class Student {</code></pre></div>
 <div class="codehilite"><div class="highlight"><pre><span></span>void display() {
     int age = 20;  // local variable
     System.out.println(age);
 }
 </pre></div>
 </div>
-<p>}</p>
+<div class="codehilite"><pre><code>}</code></pre></div>
 <p>Here, age is a local variable because it is declared inside the display() method.</p>
 <p>A local variable is created when the method/block is executed and cannot be accessed outside its scope.</p>
 <ol start="2">
@@ -681,31 +692,31 @@ super()      // constructor of parent class</p>
 </ol>
 <p>An instance variable is a variable declared inside a class but outside methods, constructors, and blocks, and it is not declared static.</p>
 <p>An instance variable is associated with an object. Each object gets its own copy.</p>
-<p>class Student {</p>
+<div class="codehilite"><pre><code>class Student {</code></pre></div>
 <div class="codehilite"><div class="highlight"><pre><span></span>int age;  // instance variable
 </pre></div>
 </div>
-<p>}</p>
+<div class="codehilite"><pre><code>}</code></pre></div>
 <p>For example:</p>
-<p>Student s1 = new Student();
-Student s2 = new Student();</p>
-<p>s1.age = 20;
-s2.age = 25;</p>
+<div class="codehilite"><pre><code>Student s1 = new Student();
+Student s2 = new Student();</code></pre></div>
+<div class="codehilite"><pre><code>s1.age = 20;
+s2.age = 25;</code></pre></div>
 <p>Here, s1 and s2 have their own separate age variables.</p>
 <ol start="3">
 <li>Static Variable</li>
 </ol>
 <p>A static variable is declared inside a class using the static keyword.</p>
 <p>It belongs to the class, rather than to individual objects.</p>
-<p>class Student {</p>
+<div class="codehilite"><pre><code>class Student {</code></pre></div>
 <div class="codehilite"><div class="highlight"><pre><span></span>static String college = "ABC College";
 </pre></div>
 </div>
-<p>}</p>
+<div class="codehilite"><pre><code>}</code></pre></div>
 <p>All objects can share the same static variable:</p>
-<p>Student s1 = new Student();
-Student s2 = new Student();</p>
-<p>System.out.println(Student.college);</p>
+<div class="codehilite"><pre><code>Student s1 = new Student();
+Student s2 = new Student();</code></pre></div>
+<div class="codehilite"><pre><code>System.out.println(Student.college);</code></pre></div>
 <p>There is generally one class-level copy of a static field for that class, rather than one copy per object.</p>
 <p>Simple Comparison
 Variable    Declared where? Associated with Lifetime/scope
@@ -736,23 +747,26 @@ Access modifiers
    → etc.</p>
 <p>A sealed class is used when you want to restrict which classes are allowed to extend or implement it.</p>
 <p>sealed class Vehicle permits Car, Bike {
-}</p>
-<p>final class Car extends Vehicle {
-}</p>
-<p>final class Bike extends Vehicle {
-}</p>
+</p>
+<div class="codehilite"><pre><code>}</code></pre></div>
+<div class="codehilite"><pre><code>final class Car extends Vehicle {
+}</code></pre></div>
+<div class="codehilite"><pre><code>final class Bike extends Vehicle {
+}</code></pre></div>
 <p>on-sealed
 non-sealed is used on a permitted subclass when you want to remove the inheritance restriction for that branch.</p>
 <p>Example:</p>
 <p>sealed class Vehicle permits Car, Bike {
-}</p>
+</p>
+<div class="codehilite"><pre><code>}</code></pre></div>
 <p>non-sealed class Car extends Vehicle {
-}</p>
-<p>final class Bike extends Vehicle {
-}</p>
+</p>
+<div class="codehilite"><pre><code>}</code></pre></div>
+<div class="codehilite"><pre><code>final class Bike extends Vehicle {
+}</code></pre></div>
 <p>Now Car can be extended by any class:</p>
-<p>class SportsCar extends Car {
-}</p>
+<div class="codehilite"><pre><code>class SportsCar extends Car {
+}</code></pre></div>
 <p>But Bike cannot be extended because it is final.</p></article>
   </section>
   <section class="panel" data-panel="examples" role="tabpanel" hidden>

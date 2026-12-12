@@ -96,16 +96,16 @@ supplyAsync() → executes an asynchronous task that returns a value.</p>
 Future: Blocks the main thread until the task completes.</p>
 <p>CompletableFuture: Provides non-blocking callbacks, chaining, composition, and built-in exception handling.</p>
 <p>example : -</p>
-<p>CompletableFuture<String> future = CompletableFuture.supplyAsync(() -&gt; {
+<div class="codehilite"><pre><code>CompletableFuture&lt;String&gt; future = CompletableFuture.supplyAsync(() -&gt; {
     return "Hello";
-});</p>
-<p>future
+});
+future
     .thenApply(msg -&gt; msg + " World")   // chain transformation
-    .thenAccept(System.out::println);   // consume result</p>
-<p>CompletableFuture<String> f1 = CompletableFuture.supplyAsync(() -&gt; "Hello");
-CompletableFuture<String> f2 = CompletableFuture.supplyAsync(() -&gt; "World");</p>
-<p>CompletableFuture<String> combined = f1.thenCombine(f2, (a, b) -&gt; a + " " + b);
-System.out.println(combined.get()); // Output: Hello World</p></article>
+    .thenAccept(System.out::println);   // consume result</code></pre></div>
+<div class="codehilite"><pre><code>CompletableFuture&lt;String&gt; f1 = CompletableFuture.supplyAsync(() -&gt; "Hello");
+CompletableFuture&lt;String&gt; f2 = CompletableFuture.supplyAsync(() -&gt; "World");</code></pre></div>
+<div class="codehilite"><pre><code>CompletableFuture&lt;String&gt; combined = f1.thenCombine(f2, (a, b) -&gt; a + " " + b);
+System.out.println(combined.get()); // Output: Hello World</code></pre></div></article>
   </section>
   <section class="panel" data-panel="examples" role="tabpanel" hidden>
     <article class="prose"><h3>Creating and chaining async work</h3>

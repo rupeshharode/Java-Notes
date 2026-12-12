@@ -87,8 +87,9 @@
 <p>The source can be a collection, array, or Stream.of(). Intermediate operations such as filter(), map(), sorted(), and distinct() transform the stream but they are lazy. Means They don't process the data until a terminal operation is invoked.</p>
 <p>Terminal operations such as collect(), forEach(), count(), reduce(), and findFirst() trigger the processing and produce a result.</p>
 <p>For example:</p>
-<p>List<Integer> result = numbers.stream()
-    .filter(n -&gt; n % 2 == 0)
+<div class="codehilite"><pre><code>List result = numbers.stream()
+</code></pre></div>
+<p>    .filter(n -&gt; n % 2 == 0)
     .map(n -&gt; n * 2)
     .collect(Collectors.toList());</p>
 <p>Here, numbers.stream() is the source, filter() and map() are intermediate operations, and collect() is the terminal operation.</p>
@@ -97,8 +98,9 @@
 <p>Say:</p>
 <p>“Lazy evaluation means intermediate operations are not executed immediately. They are executed only when a terminal operation is invoked.”</p>
 <p>For example:</p>
-<p>numbers.stream()
-       .filter(n -&gt; n &gt; 10)
+<div class="codehilite"><pre><code>numbers.stream()
+</code></pre></div>
+<p>       .filter(n -&gt; n &gt; 10)
        .map(n -&gt; n * 2);</p>
 <p>Nothing is actually processed yet.</p>
 <p>When we add:</p>
@@ -112,15 +114,16 @@ Intermediate Operations
    ↓
 Terminal Operation</p>
 <p>Some Methods of Intermediate operation -&gt;</p>
-<p>List<Integer> result = numbers.stream()
-        .filter(n -&gt; n &gt; 10)       // intermediate
+<div class="codehilite"><pre><code>List result = numbers.stream()
+</code></pre></div>
+<p>        .filter(n -&gt; n &gt; 10)       // intermediate
         .map(n -&gt; n * 2)           // intermediate
         .distinct()                // intermediate
         .sorted()                  // intermediate
         .limit(5)                  // intermediate
         .collect(Collectors.toList()); // terminal</p>
 <p>Some Terminal Operation -&gt;</p>
-<p>forEach()
+<div class="codehilite"><pre><code>forEach()
  collect()
  reduce()
  count()
@@ -129,21 +132,24 @@ Terminal Operation</p>
  findFirst()
  findAny()
  anyMatch()
- noneMatch()</p>
+ noneMatch()</code></pre></div>
 <p>Parallel Stream :-  // it uses a fork join common pool for parallel processing </p>
 <p>“A Parallel Stream is a feature of the Java Stream API that allows stream elements to be processed in parallel using multiple threads, instead of processing them sequentially in a single thread. It can improve performance when processing large amounts of independent data, especially on multi-core systems.” </p>
-<p>numbers.parallelStream()
-       .filter(n -&gt; n % 2 == 0)
+<div class="codehilite"><pre><code>numbers.parallelStream()
+</code></pre></div>
+<p>       .filter(n -&gt; n % 2 == 0)
        .map(n -&gt; n * 2)
        .collect(Collectors.toList());</p>
 <h2>parallel stream not always faster</h2>
 <p>“Parallel streams can improve performance for suitable workloads, but they also have overhead. For small datasets or operations that are not suitable for parallel execution, a sequential stream can be faster.”</p>
-<p>List<Integer> result = new ArrayList&lt;&gt;();</p>
-<p>numbers.parallelStream()
-       .forEach(n -&gt; result.add(n)); // unsafe  // race condition</p>
-<p>List<Integer> numbers = List.of(1, 2, 3, 4, 5, 6);</p>
-<p>numbers.parallelStream()
-       .forEach(n -&gt; System.out.println(
+<div class="codehilite"><pre><code>List result = new ArrayList&lt;&gt;();</code></pre></div>
+<div class="codehilite"><pre><code>numbers.parallelStream()
+</code></pre></div>
+<p>       .forEach(n -&gt; result.add(n)); // unsafe  // race condition</p>
+<div class="codehilite"><pre><code>List numbers = List.of(1, 2, 3, 4, 5, 6);</code></pre></div>
+<div class="codehilite"><pre><code>numbers.parallelStream()
+</code></pre></div>
+<p>       .forEach(n -&gt; System.out.println(
            n + " - " + Thread.currentThread().getName()
        ));</p></article>
   </section>

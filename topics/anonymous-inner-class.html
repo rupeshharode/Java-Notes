@@ -87,51 +87,51 @@
 <p>Lambda expression → can be used only with a functional interface (an interface having exactly one abstract method). It provides the implementation of that abstract method.</p>
 <p>A lambda cannot override a concrete/default method of an interface or a concrete method inherited from Object.</p>
 <p>For example:</p>
-<p>// Anonymous class
+<div class="codehilite"><pre><code>// Anonymous class
 Runnable r1 = new Runnable() {
     @Override
     public void run() {
         System.out.println("Running");
     }
-};</p>
+};</code></pre></div>
 <p>Using lambda:</p>
-<p>// Lambda expression
+<div class="codehilite"><pre><code>// Lambda expression
 Runnable r2 = () -&gt; {
     System.out.println("Running");
-};</p>
+};</code></pre></div>
 <p>Both implement Runnable, whose only abstract method is run().</p>
 <p>One important correction to your statement is "with the help of these we can't override concrete methods." This is not true for anonymous classes. An anonymous class can override concrete methods.</p>
-<p>class A {
+<div class="codehilite"><pre><code>class A {
     void show() {
         System.out.println("A");
     }
-}</p>
-<p>A obj = new A() {
+}</code></pre></div>
+<div class="codehilite"><pre><code>A obj = new A() {
     @Override
     void show() {
         System.out.println("Anonymous class");
     }
-};</p>
+};</code></pre></div>
 <p>this in Anonymous Class
 In an anonymous class, this refers to the anonymous class object itself.</p>
-<p>class Test {
+<div class="codehilite"><pre><code>class Test {
     void show() {
         Runnable r = new Runnable() {
             @Override
             public void run() {
                 System.out.println(this);
             }
-        };</p>
+        };</code></pre></div>
 <div class="codehilite"><div class="highlight"><pre><span></span>    r.run();
 }
 </pre></div>
 </div>
-<p>}</p>
+<div class="codehilite"><pre><code>}</code></pre></div>
 <p>Here, this inside run() refers to the anonymous Runnable object, not the Test object.</p>
 <p>this in Lambda
 In a lambda expression, this does not create a new meaning/context. It refers to the this of the enclosing/current class.</p>
-<p>class Test {
-    void show() {</p>
+<div class="codehilite"><pre><code>class Test {
+    void show() {</code></pre></div>
 <div class="codehilite"><div class="highlight"><pre><span></span>    Runnable r = () -&gt; {
         System.out.println(this);
     };
@@ -140,7 +140,7 @@ In a lambda expression, this does not create a new meaning/context. It refers to
 }
 </pre></div>
 </div>
-<p>}</p>
+<div class="codehilite"><pre><code>}</code></pre></div>
 <p>Here, this inside the lambda refers to the Test object.</p></article>
   </section>
   <section class="panel" data-panel="examples" role="tabpanel" hidden>

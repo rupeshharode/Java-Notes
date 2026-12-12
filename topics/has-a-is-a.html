@@ -80,21 +80,21 @@
     <button class="tab" role="tab" data-tab="examples" aria-selected="false">Code examples</button>
   </div>
   <section class="panel active" data-panel="notes" role="tabpanel">
-    <article class="prose"><p>** Has-a &amp; Is-a</p>
+    <article class="prose"><div class="codehilite"><pre><code>** Has-a &amp; Is-a</code></pre></div>
 <p>IS-A Relationship</p>
 <p>An IS-A relationship represents an inheritance relationship where a child class is a specialized type of the parent class.</p>
 <p>For example:</p>
 <p>Dog IS-A Animal</p>
-<p>class Animal {
+<div class="codehilite"><pre><code>class Animal {
     void eat() {
         System.out.println("Animal eats");
     }
-}</p>
-<p>class Dog extends Animal {
+}</code></pre></div>
+<div class="codehilite"><pre><code>class Dog extends Animal {
     void bark() {
         System.out.println("Dog barks");
     }
-}</p>
+}</code></pre></div>
 <p>Here, Dog inherits from Animal.</p>
 <p>Animal
    ↑
@@ -105,20 +105,20 @@
 <p>A HAS-A relationship represents a relationship where one class contains or uses an object of another class.</p>
 <p>For example:</p>
 <p>Car HAS-A Engine</p>
-<p>class Engine {
+<div class="codehilite"><pre><code>class Engine {
     void start() {
         System.out.println("Engine starts");
     }
-}</p>
-<p>class Car {
-    Engine engine = new Engine();</p>
+}</code></pre></div>
+<div class="codehilite"><pre><code>class Car {
+    Engine engine = new Engine();</code></pre></div>
 <div class="codehilite"><div class="highlight"><pre><span></span>void startCar() {
     engine.start();
     System.out.println("Car starts");
 }
 </pre></div>
 </div>
-<p>}</p>
+<div class="codehilite"><pre><code>}</code></pre></div>
 <p>Here, Car has an Engine object.</p>
 <p>Car
  ↓
@@ -136,23 +136,23 @@ Engine</p>
 <p>Composition
 In composition, one object is an integral part of another.</p>
 <p>For example, a House has Rooms. If the house is considered destroyed, its rooms don't meaningfully exist as rooms of that house.</p>
-<p>class House {
+<div class="codehilite"><pre><code>class House {
     private Room room = new Room();
-}</p>
+}</code></pre></div>
 <p>Conceptually:</p>
 <p>House ◆──── Room</p>
 <p>The House strongly owns the Room.</p>
 <p>Aggregation
 In aggregation, one object contains or uses another object, but that object can exist independently.</p>
 <p>For example, a Department has Teachers. A teacher can exist even if that particular department is removed and could move to another department.</p>
-<p>class Department {
-    private Teacher teacher;</p>
+<div class="codehilite"><pre><code>class Department {
+    private Teacher teacher;</code></pre></div>
 <div class="codehilite"><div class="highlight"><pre><span></span>Department(Teacher teacher) {
     this.teacher = teacher;
 }
 </pre></div>
 </div>
-<p>}</p></article>
+<div class="codehilite"><pre><code>}</code></pre></div></article>
   </section>
   <section class="panel" data-panel="examples" role="tabpanel" hidden>
     <article class="prose"><h3>Is-a: inheritance. Has-a: composition.</h3>

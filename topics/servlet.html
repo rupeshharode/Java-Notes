@@ -80,124 +80,93 @@
     <button class="tab" role="tab" data-tab="examples" aria-selected="false">Code examples</button>
   </div>
   <section class="panel active" data-panel="notes" role="tabpanel">
-    <article class="prose"><p>Servlet is a sever side applets</p>
-<p>Applets -&gt;
-"Java Applets are small Java programs designed to run on the client side, usually inside a web browser or an applet viewer. We write applet code in a separate Java file by extending the Applet class, and historically, we used the HTML applet tag to embed it in a webpage. The main disadvantage of applets was that the client machine needed a compatible Java runtime environment and browser support to execute them. Applets are now obsolete and are no longer supported by modern browsers."</p>
-<p>Important: Applets were deprecated in Java 9 and permanently removed from the JDK in Java 17</p>
-<p>Example :</p>
-<p>import java.applet.Applet;
-import java.awt.Graphics;</p>
-<p>public class MyApplet extends Applet {</p>
-<div class="codehilite"><div class="highlight"><pre><span></span>public void paint(Graphics g) {
-    g.drawString("Hello Java Applet", 50, 50);
-}
-</pre></div>
-</div>
-<p>}</p>
-<html>
-<head>
-    <title>My Java Applet</title>
-</head>
-<body>
-    <h2>Java Applet Example</h2>
+    <article class="prose"><h2>Applet vs Servlet</h2>
+<p>These are different kinds of Java programs. Applets ran on the client; servlets handle requests on a server.</p>
+<table>
+<thead><tr><th>Aspect</th><th>Applet</th><th>Servlet</th></tr></thead>
+<tbody>
+<tr><th>Where it runs</th><td>Client machine, historically inside a browser or applet viewer</td><td>Server, inside a servlet container such as Apache Tomcat</td></tr>
+<tr><th>Purpose</th><td>Provided interactive client-side UI</td><td>Processes client requests and generates server responses</td></tr>
+<tr><th>How it is used</th><td>Historically embedded in an HTML page</td><td>Mapped to a URL using annotations or deployment configuration</td></tr>
+<tr><th>Current status</th><td>Obsolete; deprecated in Java 9 and deprecated for removal in Java 17, with no modern browser support</td><td>Still used as the foundation for Java web technologies</td></tr>
+</tbody>
+</table>
+<h2>Servlet fundamentals</h2>
+<p>A servlet is a server-side Java component that handles client requests, processes data, and generates dynamic responses. It runs inside a servlet container, which manages its lifecycle and maps requests to it.</p>
+<p>Servlets commonly write responses with <code>HttpServletResponse</code> and its <code>getWriter()</code> method. The browser receives the response (often HTML) and renders it.</p>
+<h3>Creating a servlet</h3>
+<p>Extend <code>GenericServlet</code> for a protocol-independent servlet or <code>HttpServlet</code> for HTTP-specific request handling. Both are part of the Servlet API.</p>
+<h3>GenericServlet vs HttpServlet</h3>
+<table>
+<thead><tr><th>Aspect</th><th>GenericServlet</th><th>HttpServlet</th></tr></thead>
+<tbody>
+<tr><th>Protocol</th><td>Protocol-independent base class</td><td>Specialized for HTTP</td></tr>
+<tr><th>Request handling</th><td>Override <code>service(ServletRequest, ServletResponse)</code></td><td>Usually override <code>doGet()</code>, <code>doPost()</code>, or another HTTP method handler</td></tr>
+<tr><th>Dispatching</th><td>Container calls <code>service()</code> to handle the request</td><td>Its <code>service()</code> method dispatches HTTP requests to methods such as <code>doGet()</code> and <code>doPost()</code></td></tr>
+<tr><th>Use it when</th><td>You need protocol-independent servlet behavior</td><td>You are building a typical HTTP web application</td></tr>
+</tbody>
+</table>
+<h4>GenericServlet example</h4>
+<p>Override <code>service()</code> to handle the request and write the response.</p>
+<div class="codehilite"><pre><code>import java.io.IOException;
+import java.io.PrintWriter;
+import jakarta.servlet.GenericServlet;
+import jakarta.servlet.ServletRequest;
+import jakarta.servlet.ServletResponse;
+import jakarta.servlet.ServletException;
 
-    <applet code="MyApplet.class" width="300" height="200">
-    </applet>
+public class GenericHelloServlet extends GenericServlet {
+    @Override
+    public void service(ServletRequest request, ServletResponse response)
+            throws ServletException, IOException {
+        response.setContentType("text/plain");
+        PrintWriter out = response.getWriter();
+        out.println("Hello from GenericServlet");
+    }
+}</code></pre></div>
+<h4>HttpServlet example</h4>
+<p>For HTTP, override the method that matches the request type, such as <code>doGet()</code>.</p>
+<div class="codehilite"><pre><code>import java.io.IOException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
-</body>
-</html>
+@WebServlet("/hello")
+public class HttpHelloServlet extends HttpServlet {
+    @Override
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws IOException {
+        response.setContentType("text/plain");
+        response.getWriter().println("Hello from HttpServlet");
+    }
+}</code></pre></div>
+<h4>Writing an HTML response</h4>
+<p>HTML is generated on the server and sent as an HTTP response; the browser renders it.</p>
+<div class="codehilite"><pre><code>PrintWriter out = response.getWriter();
+out.println("&lt;html&gt;");
+out.println("&lt;body&gt;");
+out.println("&lt;h1&gt;Hello Jack&lt;/h1&gt;");
+out.println("&lt;/body&gt;");
+out.println("&lt;/html&gt;");</code></pre></div>
+<h3>RequestDispatcher.forward() vs sendRedirect()</h3>
+<p>Use a forward to hand the current request to another server-side resource. Use a redirect when the browser should make a new request to a different URL.</p>
+<table>
+<thead><tr><th>Aspect</th><th><code>RequestDispatcher.forward()</code></th><th><code>sendRedirect()</code></th></tr></thead>
+<tbody>
+<tr><th>Where it happens</th><td>Inside the server</td><td>Browser is instructed to make a new request</td></tr>
+<tr><th>Browser URL</th><td>Does not change</td><td>Changes to the redirect target</td></tr>
+<tr><th>Request data</th><td>Uses the same request and response objects</td><td>Starts a new request; request attributes are not carried over</td></tr>
+<tr><th>Typical use</th><td>Forwarding to a JSP or another server-side resource</td><td>Redirecting after a form submission or to another URL</td></tr>
+</tbody>
+</table>
+<p>Examples:</p>
+<div class="codehilite"><pre><code>// Forward to a server-side resource; the browser URL stays the same.
+request.getRequestDispatcher("/home.jsp").forward(request, response);
 
-<p>**IN webpage applet screen is embedded</p>
-<p>**Servlet -&gt;</p>
-<p>A Servlet is a server-side Java component used to handle client requests, process data, and generate dynamic responses.</p>
-<p>A servlet runs inside a servlet container such as Apache Tomcat. </p>
-<p>we need to use web.xml file or @webServlet annotation to map a user request to a specific servlet</p>
-<p>servlet provide response using printwriter class </p>
-<ol>
-<li>How to create a Servlet?</li>
-</ol>
-<p>We can create a servlet by extending either:</p>
-<p>GenericServlet – A protocol-independent abstract class.</p>
-<p>HttpServlet – A class designed specifically for handling HTTP requests.</p>
-<p>Both classes belong to the Servlet API.</p>
-<ol start="2">
-<li>Difference between GenericServlet and HttpServlet</li>
-</ol>
-<p>GenericServlet                  HttpServlet</p>
-<p>Protocol-independent                Designed for HTTP</p>
-<p>Provides the service() method          Provides doGet(), doPost(), doPut(), doDelete(), etc.</p>
-<p>We override service() to handle requests    We typically override HTTP-specific methods</p>
-<p>Does not provide HTTP-specific methods      Supports HTTP request methods</p>
-<p>Important correction: HttpServlet also has a service() method. It dispatches HTTP requests to the appropriate methods, such as doGet() and doPost().</p>
-<p>import java.io.<em>;
-import jakarta.servlet.</em>;</p>
-<p>public class MyServlet extends GenericServlet {</p>
-<div class="codehilite"><div class="highlight"><pre><span></span>@Override
-public void service(ServletRequest req,
-                    ServletResponse res)
-                    throws IOException {
-
-    res.setContentType("text/plain");
-
-    PrintWriter out = res.getWriter();
-    out.println("Hello from GenericServlet");
-}
-</pre></div>
-</div>
-<p>}</p>
-<p>import java.io.<em>;
-import jakarta.servlet.</em>;
-import jakarta.servlet.http.*;
-import jakarta.servlet.annotation.WebServlet;</p>
-<p>@WebServlet("/hello")
-public class MyServlet extends HttpServlet {</p>
-<div class="codehilite"><div class="highlight"><pre><span></span>@Override
-protected void doGet(HttpServletRequest req,
-                     HttpServletResponse res)
-                     throws IOException {
-
-    res.setContentType("text/plain");
-
-    PrintWriter out = res.getWriter();
-    out.println("Hello from HttpServlet");
-}
-</pre></div>
-</div>
-<p>}</p>
-<p>HTML does not run on the server; it is generated by the servlet on the server and then sent to the browser.</p>
-<p>How it works</p>
-<p>The servlet executes on the server, such as Apache Tomcat.</p>
-<p>We use PrintWriter to generate HTML code dynamically.</p>
-<p>The server sends the generated HTML as an HTTP response.</p>
-<p>The browser receives the HTML and renders it for the user.</p>
-<p>Example
-PrintWriter out = response.getWriter();</p>
-<p>out.println("<html>");
-out.println("<body>");
-out.println("<h1>Hello Jack</h1>");
-out.println("</body>");
-out.println("</html>");</p>
-<ol start="3">
-<li>Difference between RequestDispatcher and sendRedirect()</li>
-</ol>
-<p>This is a very common interview question.</p>
-<p>RequestDispatcher.forward()                 sendRedirect()</p>
-<p>Works on the server side            Sends a redirect response to the browser</p>
-<p>Does not change the browser URL             Changes the browser URL</p>
-<p>Uses the same request and response          Creates a new request</p>
-<p>Generally faster                Requires an additional browser request</p>
-<p>RequestDispatcher is used to forward a request from one servlet to another servlet or resource on the server.
-When we use RequestDispatcher, the browser does not know that the request has been forwarded to another servlet because the URL in the browser remains unchanged.</p>
-<p>whereas in senRedirect() browser url is change and need new request from browser
-Example:</p>
-<p>// Forward
-request.getRequestDispatcher("home.jsp")
-       .forward(request, response);</p>
-<p>// Redirect
-response.sendRedirect("home.jsp");</p>
-<ol start="4">
-<li>Session Management</li>
-</ol>
+// Redirect the browser; it makes a new request to the target URL.
+response.sendRedirect("home.jsp");</code></pre></div>
+<h3>Session management</h3>
 <p>HTTP is a stateless protocol, meaning the server does not automatically remember previous requests from the same client.</p>
 <p>Servlets provide session management mechanisms:</p>
 <p>HttpSession – Stores user-specific data across requests.</p>
@@ -205,14 +174,13 @@ response.sendRedirect("home.jsp");</p>
 <p>URL rewriting – Adds session information to a URL when needed.</p>
 <p>Hidden form fields – Carry data between form submissions.</p>
 <p>Example:</p>
-<p>HttpSession session = request.getSession();
-session.setAttribute("username", "Jack");</p>
-<p>String name = (String) session.getAttribute("username");</p>
+<div class="codehilite"><pre><code>HttpSession session = request.getSession();
+session.setAttribute("username", "Jack");
+
+String name = (String) session.getAttribute("username");</code></pre></div>
 <p>Interview question: Why do we use HttpSession?</p>
 <p>Answer: To maintain user-specific information across multiple HTTP requests, such as login details.</p>
-<ol start="7">
-<li>Servlet Filters</li>
-</ol>
+<h3>Servlet filters</h3>
 <p>A Filter is used to intercept requests and responses before or after they reach a servlet.</p>
 <p>Common uses:</p>
 <p>Authentication and authorization.</p>
@@ -220,9 +188,18 @@ session.setAttribute("username", "Jack");</p>
 <p>Request validation.</p>
 <p>Setting response headers.</p>
 <p>Example use case: Checking whether a user is logged in before allowing access to a protected page.</p>
-<ol start="8">
-<li>servletConfig &amp; ServletContext</li>
-</ol></article>
+<h3>ServletConfig vs ServletContext</h3>
+<p>Both provide configuration and shared information to servlets, but they have different scopes.</p>
+<table>
+<thead><tr><th>Aspect</th><th><code>ServletConfig</code></th><th><code>ServletContext</code></th></tr></thead>
+<tbody>
+<tr><th>Scope</th><td>One specific servlet</td><td>The entire web application</td></tr>
+<tr><th>Configuration</th><td>Reads that servlet's initialization parameters</td><td>Reads application-wide context parameters</td></tr>
+<tr><th>Availability</th><td>Provided to the servlet during initialization</td><td>One shared context is available to all servlets in the application</td></tr>
+<tr><th>Typical use</th><td>Servlet-specific settings</td><td>Application-wide settings and sharing application-scoped attributes</td></tr>
+</tbody>
+</table>
+<p><code>ServletConfig</code> can be obtained from a servlet with <code>getServletConfig()</code>; use <code>getServletContext()</code> to access the application context.</p></article>
   </section>
   <section class="panel" data-panel="examples" role="tabpanel" hidden>
     <article class="prose"><h3>A minimal HttpServlet</h3>

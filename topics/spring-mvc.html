@@ -88,26 +88,29 @@
 <p><code>@Controller</code> is used to mark a class as a Spring MVC controller. <code>@RestController</code> is a combination of <code>@Controller</code> and <code>@ResponseBody</code>, so it is commonly used when controller methods return response data such as JSON.</p>
 <p><code>@RequestMapping</code> is used to map HTTP requests to controller classes or methods. <code>@GetMapping</code>, <code>@PostMapping</code>, <code>@PutMapping</code>, and <code>@DeleteMapping</code> are specialized mappings for different HTTP methods.</p>
 <p><code>@RequestParam</code> is used to retrieve query parameters, such as <code>/users?id=10</code>.</p>
-<p>@GetMapping("/users")
+<div class="codehilite"><pre><code>@GetMapping("/users")
 public User getUser(@RequestParam int id) {
     // id = 10
-}</p>
+}</code></pre></div>
 <p><code>@PathVariable</code> is used to retrieve values from the URL path, such as <code>/users/10</code>.</p>
-<p>@GetMapping("/users/{id}")
+<div class="codehilite"><pre><code>@GetMapping("/users/{id}")
 public User getUser(@PathVariable int id) {
     // id = 10
-}</p>
+}</code></pre></div>
 <p><code>@RequestBody</code> is used to read data from the HTTP request body and convert it into a Java object, for example, converting JSON into a Java object.</p>
 <p>JSON
-{
-    "name": "Rupesh",
+</p>
+<div class="codehilite"><pre><code>{
+</code></pre></div>
+<p>    "name": "Rupesh",
     "age": 22
-}</p>
+</p>
+<div class="codehilite"><pre><code>}</code></pre></div>
 <p>java</p>
-<p>@PostMapping("/users")
+<div class="codehilite"><pre><code>@PostMapping("/users")
 public User createUser(@RequestBody User user) {
     return user;
-}</p>
+}</code></pre></div>
 <p>What is @ResponseBody?</p>
 <p><code>@ResponseBody</code> tells Spring MVC to write the return value of a controller method directly to the HTTP response body instead of treating it as a view name.</p>
 <p>For example, if a controller method returns a User object, Spring can use an HTTP message converter such as Jackson to convert the object into JSON and send it to the client.</p>
@@ -122,12 +125,15 @@ public User getUser() {
 }
 </pre></div>
 </div>
-<p>}</p>
+<div class="codehilite"><pre><code>}</code></pre></div>
 <p>If Jackson is configured, the User object can be converted to JSON:
-{
-  "id": 1,
+</p>
+<div class="codehilite"><pre><code>{
+</code></pre></div>
+<p>  "id": 1,
   "name": "Rupesh"
-}</p>
+</p>
+<div class="codehilite"><pre><code>}</code></pre></div>
 <p>What is ResponseEntity?</p>
 <p><code>ResponseEntity</code> is a Spring class used to control the complete HTTP response from a controller. It allows us to specify the response body, HTTP status code, and HTTP headers.</p>
 <p>For example, <code>ResponseEntity.ok(user)</code> returns a 200 OK response with the user as the response body, while <code>ResponseEntity.notFound().build()</code> returns a 404 Not Found response.</p>

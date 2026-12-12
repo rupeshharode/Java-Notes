@@ -91,7 +91,7 @@
 <p>Concrete methods (methods with implementation)</p>
 <p>Abstract methods (methods without implementation)</p>
 <p>An abstract method is declared using the abstract keyword and does not have a method body.</p>
-<p>abstract class Animal {</p>
+<div class="codehilite"><pre><code>abstract class Animal {</code></pre></div>
 <div class="codehilite"><div class="highlight"><pre><span></span>String name;
 
 Animal(String name) {
@@ -105,9 +105,9 @@ void eat() {
 }
 </pre></div>
 </div>
-<p>}</p>
+<div class="codehilite"><pre><code>}</code></pre></div>
 <p>A child class that inherits an abstract class must provide implementations for all abstract methods, unless the child class is also declared abstract.</p>
-<p>class Dog extends Animal {</p>
+<div class="codehilite"><pre><code>class Dog extends Animal {</code></pre></div>
 <div class="codehilite"><div class="highlight"><pre><span></span>Dog(String name) {
     super(name);
 }
@@ -118,11 +118,11 @@ void sound() {
 }
 </pre></div>
 </div>
-<p>}</p>
+<div class="codehilite"><pre><code>}</code></pre></div>
 <p>We cannot create an object directly from the abstract class:</p>
-<p>// Animal a = new Animal("Tom");  // ❌ Not allowed</p>
+<div class="codehilite"><pre><code>// Animal a = new Animal("Tom");  // ❌ Not allowed</code></pre></div>
 <p>But we can create an object of its concrete child class:</p>
-<p>Dog d = new Dog("Tom");  // ✅ Allowed</p>
+<div class="codehilite"><pre><code>Dog d = new Dog("Tom");  // ✅ Allowed</code></pre></div>
 <p>When the Dog object is created, the Animal constructor is also called through super(name) to initialize the inherited name field.</p>
 <p>Important Point</p>
 <p>An abstract class can have a constructor, even though we cannot create its object directly.</p>
@@ -131,25 +131,25 @@ void sound() {
 <p>Abstraction = Hide implementation details + Show essential functionality</p>
 <p>A class can extend only one class, whether that class is abstract or concrete.</p>
 <p>For example:</p>
-<p>abstract class Animal {
+<div class="codehilite"><pre><code>abstract class Animal {
     abstract void sound();
-}</p>
-<p>abstract class Vehicle {
+}</code></pre></div>
+<div class="codehilite"><pre><code>abstract class Vehicle {
     abstract void run();
-}</p>
-<p>class Dog extends Animal {
+}</code></pre></div>
+<div class="codehilite"><pre><code>class Dog extends Animal {
     @Override
     void sound() {
         System.out.println("Dog barks");
     }
-}</p>
+}</code></pre></div>
 <p>This is not allowed:</p>
-<p>class Dog extends Animal, Vehicle {  // ❌ Not allowed
-}</p>
+<div class="codehilite"><pre><code>class Dog extends Animal, Vehicle {  // ❌ Not allowed
+}</code></pre></div>
 <p>Java does not support multiple inheritance through classes.</p>
 <p>However, a class can extend one class and implement multiple interfaces:</p>
-<p>class Dog extends Animal implements Runnable, Serializable {
-    // ...</p></article>
+<div class="codehilite"><pre><code>class Dog extends Animal implements Runnable, Serializable {
+    // ...</code></pre></div></article>
   </section>
   <section class="panel" data-panel="examples" role="tabpanel" hidden>
     <article class="prose"><h3>Abstract class: partial implementation + state</h3>

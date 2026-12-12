@@ -105,14 +105,14 @@ Unchecked exceptions occur at runtime and are subclasses of RuntimeException. Th
 <p>The throw keyword is used to explicitly throw an exception in Java.</p>
 <p>We can create a custom exception by extending the Exception class (for a checked exception) or RuntimeException (for an unchecked exception).</p>
 <p>For example, if a person is not eligible to vote when their age is less than 18, we can create a custom exception called NotEligibleForVoteException.</p>
-<p>class NotEligibleForVoteException extends Exception {
+<div class="codehilite"><pre><code>class NotEligibleForVoteException extends Exception {
     NotEligibleForVoteException(String message) {
         super(message);
     }
-}</p>
-<p>public class Voting {
+}</code></pre></div>
+<div class="codehilite"><pre><code>public class Voting {
     public static void main(String[] args) {
-        int age = 16;</p>
+        int age = 16;</code></pre></div>
 <div class="codehilite"><div class="highlight"><pre><span></span>    try {
         if (age &lt; 18) {
             throw new NotEligibleForVoteException("Not Eligible to Vote");
@@ -125,7 +125,7 @@ Unchecked exceptions occur at runtime and are subclasses of RuntimeException. Th
 }
 </pre></div>
 </div>
-<p>}</p>
+<div class="codehilite"><pre><code>}</code></pre></div>
 <p>throw = actually throws an exception
 throws = declares that a method may throw an exception</p></article>
   </section>
