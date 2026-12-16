@@ -112,6 +112,13 @@
 <li><strong>REPEATABLE_READ:</strong> Prevents dirty reads and non-repeatable reads. Phantom reads may still occur, depending on the database implementation.</li>
 <li><strong>SERIALIZABLE:</strong> Provides the strongest standard isolation level and prevents these three anomalies, subject to the database's implementation.</li>
 </ul>
+<strong><p>Isolation Problems:</p></strong>
+<ul>
+  <li><strong>Non-Repeatable:</strong>Non-repeatable read occurs when a transaction reads a row and another transaction updates that row before the first transaction reads it again, causing different values to be returned.</li>
+  <li><strong>Phantom Read:</strong>Phantom read occurs when a transaction executes a query with a condition and another transaction inserts or deletes rows that satisfy that condition before the query is executed again, causing a different set of rows to be returned.</li>
+  <li><strong>Dirty Read:</strong>A dirty read occurs when one transaction reads data that has been modified by another transaction but not yet committed. If the second transaction later rolls back, the first transaction has read invalid data.</li>
+</ul>
+
 <p><strong>5. What is rollback, and when does Spring roll back a transaction?</strong></p>
 <p>Rollback means undoing the database changes made by a transaction that has not been committed, restoring the database to its state before that transaction's changes.</p>
 <p>By default, Spring rolls back a declarative transaction when an unchecked exception (<code>RuntimeException</code>) or an <code>Error</code> escapes the transactional method. Checked exceptions do not trigger rollback by default, but rollback rules can be customized using <code>rollbackFor</code> and <code>noRollbackFor</code>.</p>
@@ -196,6 +203,8 @@
 <span class="c1">// READ COMMITTED   — no dirty reads; non-repeatable reads possible (Postgres default)</span>
 <span class="c1">// REPEATABLE READ  — stable rows; phantoms possible (MySQL InnoDB default)</span>
 <span class="c1">// SERIALIZABLE     — full isolation, lowest throughput</span>
+
+
 
 <span class="nd">@Service</span>
 <span class="kd">class</span> <span class="nc">Reports</span><span class="w"> </span><span class="p">{</span>
